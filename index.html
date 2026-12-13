@@ -318,6 +318,38 @@ input[type=file]::file-selector-button{margin-right:12px;min-height:34px;padding
 .ctc-z{font-family:var(--f-head);font-size:22px;letter-spacing:-.02em}
 .ctc .acts{display:flex;flex-wrap:wrap;gap:10px}
 @media (max-width:900px){.ctc{grid-template-columns:minmax(0,1fr);gap:32px}.ctc-box{padding:26px}.ctc .acts .btn{width:100%}}
+/* calculadora */
+.kal{margin-top:24px;border-radius:24px;border:1px solid var(--line);background:var(--surface);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden;box-shadow:var(--shadow)}
+.kal-in{padding:36px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.kal-in label{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.kal-in input[type=number]{width:100%;max-width:200px;min-height:60px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:700 32px var(--f-head);font-variant-numeric:tabular-nums}
+.kal-in input[type=range]{width:100%;accent-color:var(--accent);min-height:32px}
+.kscale{display:flex;justify-content:space-between;font-family:var(--f-mono);font-size:11px;color:var(--mut);margin-top:-6px}
+.kal-out{padding:36px;background:var(--accent-soft);display:flex;flex-direction:column;gap:22px;justify-content:center;min-width:0}
+.kout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
+.kout .k{display:block;font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.kout b{font-family:var(--f-head);font-weight:800;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums;display:block}
+.kout .tot b{font-size:clamp(34px,4.6vw,52px)}.kout .uni b{font-size:clamp(24px,3vw,32px)}
+.kout small{display:block;margin-top:8px;color:var(--mut);font-size:14px}
+.kmsg{grid-column:1/-1;color:var(--danger);font-size:15px;line-height:1.5}
+.kal[data-g="metal"]{background:var(--band);color:var(--on-band);border-color:var(--band)}
+.kal[data-g="metal"] .kal-in label,.kal[data-g="metal"] .kscale,.kal[data-g="metal"] .small,.kal[data-g="metal"] .kout .k,.kal[data-g="metal"] .kout small{color:var(--band-mut)}
+.kal[data-g="metal"] .kal-in input[type=number]{background:rgba(255,255,255,.08);border-color:var(--band-line);color:var(--on-band)}
+.kal[data-g="metal"] .kal-out{background:linear-gradient(145deg,#2A3350,#161C33);color:var(--on-band)}
+.kal[data-g="metal"] .kmsg{color:#FF9A8F}
+.kal[data-g="metal"] .btn-main{background:var(--on-band);color:var(--ink);box-shadow:none}
+.kal .btn[disabled]{opacity:.45;cursor:not-allowed}
+.refs{margin-top:20px;border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:0 22px}
+.refs summary{cursor:pointer;list-style:none;padding:18px 0;font-family:var(--f-head);font-weight:600;font-size:17px;display:flex;justify-content:space-between;gap:16px}
+.refs summary::-webkit-details-marker{display:none}.refs summary::after{content:"+";color:var(--accent-strong);font-size:22px;line-height:1}
+.refs[open] summary::after{content:"−"}
+.reft{overflow-x:auto;padding-bottom:18px}
+.reft table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;min-width:460px}
+.reft th,.reft td{padding:10px 12px;text-align:right;border-top:1px solid var(--line)}
+.reft th:first-child,.reft td:first-child{text-align:left}
+.reft th{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);font-weight:500;border-top:0}
+@media (max-width:900px){.btn{text-align:center}.kal{grid-template-columns:minmax(0,1fr)}.kal-in,.kal-out{padding:26px 22px}}
+@media (max-width:420px){.kout{grid-template-columns:minmax(0,1fr)}}
 /* faq */
 .faq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
 .faq-list{border-top:1px solid var(--line);min-width:0}
@@ -452,7 +484,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 <div class="eyebrow rise">NFC y QR para hostelería · Tenerife</div>
 <h1 class="rise d1">Tu carta, a un <em>toque del móvil.</em></h1>
 <p class="lead rise d2">Tarjetas con el logo de tu restaurante. El cliente acerca el teléfono a la mesa y la carta se abre al instante, sin descargar nada y sin menú de papel.</p>
-<div class="cta rise d3"><a href="#precios" class="btn btn-main">Ver packs y precios</a><a href="#como-funciona" class="btn btn-line">Ver cómo funciona</a></div>
+<div class="cta rise d3"><a href="#precios" class="btn btn-main">Ver precios</a><a href="#como-funciona" class="btn btn-line">Ver cómo funciona</a></div>
 <ul class="checks rise d4"><li><svg class="ic"><use href="#ck"/></svg>Sin aplicación</li><li><svg class="ic"><use href="#ck"/></svg>iPhone y Android</li><li><svg class="ic"><use href="#ck"/></svg>QR de respaldo</li></ul>
 </div>
 
@@ -467,7 +499,7 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 </div></div></section>
 
 <section class="facts" aria-label="Datos clave">
-<div class="fact"><span class="k">Packs por mesas</span><b data-sizes>10 a 200 mesas</b><span>TocaCarta PVC y TocaCarta Metal.</span></div>
+<div class="fact"><span class="k">Cantidad libre</span><b data-sizes>10 a 200 tarjetas</b><span>TocaCarta PVC y TocaCarta Metal, una por mesa.</span></div>
 <div class="fact"><span class="k">Antes de pedir</span><b>Tarjeta de muestra</b><span>Con tu logo y un presupuesto a medida.</span></div>
 <div class="fact"><span class="k">Plazo</span><b>1 a 2 meses</b><span>Las tarjetas llegan de fuera y pasan por aduanas.</span></div>
 <div class="fact"><span class="k">Trato</span><b>Directo</b><span>Desde Tenerife, por correo.</span></div>
@@ -501,13 +533,13 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 <div class="prods">
 <div class="prod rv"><div class="thumb"><div class="m-card d"><div class="r"><span style="display:flex;align-items:center;gap:6px"><svg class="lg lg-d" width="11" height="14" viewBox="0 0 160 204"><use href="#logo"/></svg>TocaCarta</span><svg width="14" height="14" style="color:#8EA2FF"><use href="#nfc"/></svg></div><div class="r" style="align-items:flex-end"><span style="font-size:11px;line-height:1.1">Mira la carta</span><div class="qrt" style="width:20px;height:20px;padding:2px;border-radius:4px"><svg viewBox="0 0 9 9"><use href="#qr"/></svg></div></div></div></div>
 <span class="k">TocaCarta PVC</span><h3>Tarjetas NFC de plástico, con tu marca</h3><p>Tarjetas de PVC con chip NFC y QR de respaldo, personalizadas para tu restaurante.</p>
-<ul><li><svg class="ic"><use href="#ck"/></svg>Packs de 10 a 200 mesas</li><li><svg class="ic"><use href="#ck"/></svg>Desde <b data-from="pvc"></b> el pack de 10</li></ul></div>
+<ul><li><svg class="ic"><use href="#ck"/></svg>Cantidad libre, de 10 a 200 tarjetas</li><li><svg class="ic"><use href="#ck"/></svg>Desde <b data-from="pvc"></b> por 10 tarjetas</li></ul></div>
 <div class="prod rv"><div class="thumb"><div class="m-card m"><div class="r"><span style="display:flex;align-items:center;gap:6px"><svg class="lg lg-d" width="11" height="14" viewBox="0 0 160 204"><use href="#logo"/></svg>TocaCarta</span><svg width="14" height="14" style="color:#E4E8F2"><use href="#nfc"/></svg></div><div class="r" style="align-items:flex-end"><span style="font-size:11px;line-height:1.1">Mira la carta</span><div class="qrt" style="width:20px;height:20px;padding:2px;border-radius:4px"><svg viewBox="0 0 9 9"><use href="#qr"/></svg></div></div></div></div>
 <span class="k">TocaCarta Metal</span><h3>La versión premium, en metal</h3><p>Tarjetas metálicas personalizadas, con NFC y QR de respaldo, para los locales que quieren dar un paso más.</p>
-<ul><li><svg class="ic"><use href="#ck"/></svg>Packs de 10 a 200 mesas</li><li><svg class="ic"><use href="#ck"/></svg>Desde <b data-from="metal"></b> el pack de 10</li></ul></div>
+<ul><li><svg class="ic"><use href="#ck"/></svg>Cantidad libre, de 10 a 200 tarjetas</li><li><svg class="ic"><use href="#ck"/></svg>Desde <b data-from="metal"></b> por 10 tarjetas</li></ul></div>
 <div class="prod rv"><div class="thumb"><div class="m-card w"><div class="r"><span style="display:flex;align-items:center;gap:6px"><svg class="lg" width="11" height="14" viewBox="0 0 160 204"><use href="#logo"/></svg>TocaReseñas</span></div><div class="stars"><svg width="13" height="13"><use href="#star"/></svg><svg width="13" height="13"><use href="#star"/></svg><svg width="13" height="13"><use href="#star"/></svg><svg width="13" height="13"><use href="#star"/></svg><svg width="13" height="13"><use href="#star"/></svg></div></div></div>
-<span class="k">TocaReseñas</span><h3>Tarjetas para tus reseñas en Google</h3><p>Producto independiente de los packs de mesas. Se vende por separado, con o sin pack TocaCarta.</p>
-<ul><li><svg class="ic"><use href="#ck"/></svg>Con pack: <b data-range="con"></b> por tarjeta</li><li><svg class="ic"><use href="#ck"/></svg>Sin pack: <b data-range="ind"></b> por tarjeta</li></ul></div>
+<span class="k">TocaReseñas</span><h3>Tarjetas para tus reseñas en Google</h3><p>Producto independiente de las tarjetas de carta. Se vende por separado, con o sin tarjetas TocaCarta, en cualquier cantidad.</p>
+<ul><li><svg class="ic"><use href="#ck"/></svg>Junto a TocaCarta: <b data-range="con"></b> por tarjeta</li><li><svg class="ic"><use href="#ck"/></svg>Independiente: <b data-range="ind"></b> por tarjeta</li></ul></div>
 </div>
 <p class="note rv">También preparamos adhesivos NFC y QR personalizados. Los precios de esta página son de tarjetas: pide los adhesivos por correo y te preparo un presupuesto.</p>
 </div></section>
@@ -553,31 +585,40 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 </div></section>
 
 <section id="precios" class="sec"><div class="wrap">
-<div class="head"><div class="eyebrow">Precios</div><h2 class="h2">Elige el pack que cubre las mesas de tu local</h2><p class="lead">Cada pack cubre el número de mesas estándar indicado, con una tarjeta por mesa. Todas las tarjetas se personalizan para tu restaurante e incluyen NFC y código QR.</p></div>
-<div class="gama" role="group" aria-label="Gama de tarjetas">
+<div class="head"><div class="eyebrow">Precios</div><h2 class="h2">Elige el material y la cantidad de tarjetas</h2><p class="lead">Calcula el precio de tu pedido con cualquier cantidad de 10 a 200 tarjetas. Todas se personalizan para tu restaurante e incluyen NFC y código QR.</p></div>
+<div class="gama" role="group" aria-label="Material de las tarjetas">
 <button class="gbtn" type="button" data-g="pvc" aria-pressed="true"><span class="gico pvc" aria-hidden="true"></span><span><b>TocaCarta PVC</b><span class="t">Tarjetas NFC de plástico personalizadas.</span></span></button>
 <button class="gbtn" type="button" data-g="metal" aria-pressed="false"><span class="gico metal" aria-hidden="true"></span><span><b>TocaCarta Metal</b><span class="t">Versión premium, con tarjetas metálicas personalizadas.</span></span></button>
 </div>
-<div class="packs" id="packs" aria-live="polite"></div>
-<p class="small" style="margin-top:16px;max-width:760px">Los packs están calculados para mesas estándar. Las mesas grandes, las configuraciones especiales o las necesidades distintas se valoran individualmente. Pago único, sin cuotas mensuales. Impuestos y envío se concretan en el presupuesto.</p>
+<div class="kal rv" id="kal" data-g="pvc">
+<div class="kal-in"><label for="k-qty">Número de tarjetas</label>
+<input id="k-qty" type="number" inputmode="numeric" min="10" max="200" step="1" value="50">
+<input id="k-rng" type="range" min="10" max="200" step="1" value="50" aria-label="Ajustar la cantidad de tarjetas">
+<div class="kscale" aria-hidden="true"><span>10</span><span>200</span></div>
+<p class="small">Una tarjeta por mesa estándar de hasta 4 personas. Las mesas grandes pueden necesitar varias tarjetas.</p></div>
+<div class="kal-out"><div class="kout" id="k-out" aria-live="polite"></div>
+<button class="btn btn-main" type="button" id="k-go">Consultar por correo</button></div>
+</div>
+<details class="refs"><summary>Ver precios de referencia</summary><div class="reft" id="reft"></div></details>
+<p class="small" style="margin-top:16px;max-width:760px">Pago único, sin cuotas mensuales. Impuestos y envío se concretan en el presupuesto.</p>
 
 <div class="amp rv" id="ampliaciones">
-<div><div class="eyebrow">Ampliaciones personalizadas</div><h3>¿Necesitas más tarjetas después de tu pedido?</h3><p>Este servicio está disponible exclusivamente para clientes que ya han contratado un pack. Cada ampliación se estudia individualmente y su precio depende del pack inicial, de la cantidad solicitada y de las necesidades del restaurante.</p><p style="margin-top:10px">Las ampliaciones sirven para completar un pedido ya contratado. Si tu local necesita cubrir muchas más mesas, lo que corresponde es el pack superior.</p></div>
-<div class="amp-cta"><a href="#contacto" class="btn btn-line" id="amp-btn">Solicitar ampliación personalizada</a><span class="small">Sin tarifa pública: te preparamos un presupuesto a medida.</span></div>
+<div><div class="eyebrow">Presupuesto personalizado</div><h3>¿Mesas grandes o necesidades especiales?</h3><p>Las mesas grandes, las configuraciones especiales, las cantidades por encima de 200 y cualquier necesidad distinta se estudian individualmente.</p><p style="margin-top:10px">Cuéntanos tu caso y te preparamos un presupuesto a medida.</p></div>
+<div class="amp-cta"><a href="#contacto" class="btn btn-line" id="amp-btn">Solicitar presupuesto personalizado</a><span class="small">Sin tarifa pública: respondemos con una propuesta para tu local.</span></div>
 </div>
 </div></section>
 
 <section id="resenas" class="sec surf"><div class="wrap">
-<div class="head"><div class="eyebrow">TocaReseñas</div><h2 class="h2">Tarjetas para que tus clientes te dejen su reseña en Google</h2><p class="lead">TocaReseñas es un producto independiente de los packs de mesas. Se vende por separado, no cuenta como tarjetas para cubrir mesas y no sirve para ampliar un pack. Te ayudamos por correo a encontrar y probar el enlace de tus reseñas.</p></div>
+<div class="head"><div class="eyebrow">TocaReseñas</div><h2 class="h2">Tarjetas para que tus clientes te dejen su reseña en Google</h2><p class="lead">TocaReseñas es un producto independiente de las tarjetas de carta. Puedes comprar cualquier cantidad, se vende por separado y no cuenta como tarjetas para cubrir mesas. Te ayudamos por correo a encontrar y probar el enlace de tus reseñas.</p></div>
 <div class="res2">
-<div class="res-card"><span class="k">Tarifa A</span><h3>Junto a un pack TocaCarta</h3><p>Se aplica cuando contratas un pack TocaCarta PVC o Metal en el mismo pedido.</p><div class="tiers" id="tt-con"></div><p class="small">Precio por tarjeta según la cantidad.</p></div>
-<div class="res-card"><span class="k">Tarifa B</span><h3>Compra independiente</h3><p>Se aplica cuando compras solo tarjetas TocaReseñas, sin contratar ningún pack.</p><div class="tiers" id="tt-ind"></div><p class="small">Precio por tarjeta según la cantidad.</p></div>
+<div class="res-card"><span class="k">Tarifa A</span><h3>Junto a tarjetas TocaCarta</h3><p>Se aplica cuando compras tarjetas TocaCarta PVC o Metal en el mismo pedido.</p><div class="tiers" id="tt-con"></div><p class="small">Precio por tarjeta según la cantidad.</p></div>
+<div class="res-card"><span class="k">Tarifa B</span><h3>Compra independiente</h3><p>Se aplica cuando compras solo tarjetas TocaReseñas, sin tarjetas de carta.</p><div class="tiers" id="tt-ind"></div><p class="small">Precio por tarjeta según la cantidad.</p></div>
 </div>
-<p class="why">¿Por qué hay dos tarifas? La tarifa reducida es una ventaja para quien contrata un pack TocaCarta, porque las tarjetas de reseñas se preparan en el mismo pedido. Si compras solo TocaReseñas, se aplica la tarifa independiente.</p>
+<p class="why">¿Por qué hay dos tarifas? La tarifa reducida es una ventaja para quien compra tarjetas TocaCarta, porque las tarjetas de reseñas se preparan en el mismo pedido. Si compras solo TocaReseñas, se aplica la tarifa independiente.</p>
 <div class="rcalc rv">
 <div><h3>Calcula tu TocaReseñas</h3><p>Elige la modalidad y la cantidad. El total es la cantidad por el precio de su tramo.</p></div>
 <div class="rc-in">
-<div class="rad2" role="radiogroup" aria-label="Modalidad de compra"><label><input type="radio" name="rmod" value="con" checked><span>Con un pack TocaCarta</span></label><label><input type="radio" name="rmod" value="ind"><span>Solo TocaReseñas</span></label></div>
+<div class="rad2" role="radiogroup" aria-label="Modalidad de compra"><label><input type="radio" name="rmod" value="con" checked><span>Junto a tarjetas TocaCarta</span></label><label><input type="radio" name="rmod" value="ind"><span>Solo TocaReseñas</span></label></div>
 <div class="field"><label for="r-qty">Tarjetas</label><input id="r-qty" type="number" inputmode="numeric" min="1" max="1000" value="5"></div>
 <div class="out" id="r-out" aria-live="polite"></div>
 <button class="btn btn-main" type="button" id="r-go">Consultar por correo</button>
@@ -609,11 +650,11 @@ footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:spac
 <details class="faq"><summary>¿Para qué sirve el código QR?</summary><p>Es el respaldo del NFC. Abre exactamente la misma carta y sirve para los móviles que no leen NFC.</p></details>
 <details class="faq"><summary>¿Qué pasa con las tarjetas cuando cambio la carta?</summary><p>Nada: no hay que tocarlas ni reprogramarlas. Cuando actualizas la carta, todas las tarjetas muestran la versión nueva al momento, con los platos, los precios y las fotos al día.</p></details>
 <details class="faq"><summary>¿Cómo se personaliza el diseño?</summary><p>Como tú prefieras. Puedes crear tu propio diseño en la web (nombre, frase, colores, composición y logo), enviarnos uno que ya tengas, o dejar que lo diseñemos nosotros sin coste con la identidad de tu local. En todos los casos te enseñamos una tarjeta de muestra antes de producirla.</p></details>
-<details class="faq"><summary>¿Cuántas tarjetas necesito?</summary><p>Cada pack cubre el número de mesas estándar indicado, a razón de una tarjeta por mesa. Elige el pack que cubra las mesas de tu local. Si tienes mesas grandes o necesidades especiales, escríbeme y lo valoramos.</p></details>
+<details class="faq"><summary>¿Cuántas tarjetas necesito?</summary><p>Una tarjeta por mesa estándar, de hasta 4 personas. Las mesas grandes pueden necesitar varias tarjetas. Introduce la cantidad en la calculadora de precios; si tienes mesas grandes o necesidades especiales, escríbenos y lo valoramos.</p></details>
 <details class="faq"><summary>¿Qué diferencia hay entre TocaCarta PVC y Metal?</summary><p>Las dos gamas incluyen NFC, código QR y personalización. TocaCarta PVC usa tarjetas de plástico y TocaCarta Metal es la versión premium, con tarjetas metálicas.</p></details>
-<details class="faq"><summary>¿Puedo pedir más tarjetas después?</summary><p>Sí, si ya has contratado un pack. Las ampliaciones se estudian de forma individual y se preparan con un presupuesto personalizado, según tu pack inicial, la cantidad y las necesidades de tu restaurante.</p></details>
-<details class="faq"><summary>¿Se puede comprar solo TocaReseñas?</summary><p>Sí. TocaReseñas es un producto independiente. Si lo compras sin ningún pack TocaCarta, se aplica la tarifa independiente.</p></details>
-<details class="faq"><summary>¿Cómo hago el pedido?</summary><p>Escríbenos a tocacarta@gmail.com con el nombre de tu restaurante, tu localidad, cuántas mesas tienes y el pack que te interesa. Te respondemos con un presupuesto y una tarjeta de muestra con tu diseño antes de producir nada.</p></details>
+<details class="faq"><summary>¿Puedo pedir más tarjetas después?</summary><p>Sí. Escríbenos y preparamos un presupuesto personalizado según la cantidad y las necesidades de tu restaurante.</p></details>
+<details class="faq"><summary>¿Se puede comprar solo TocaReseñas?</summary><p>Sí. TocaReseñas es un producto independiente. Si lo compras sin tarjetas de carta TocaCarta, se aplica la tarifa independiente.</p></details>
+<details class="faq"><summary>¿Cómo hago el pedido?</summary><p>Escríbenos a tocacarta@gmail.com con el nombre de tu restaurante, tu localidad, cuántas mesas tienes y si te interesa PVC o Metal, con la cantidad de tarjetas. Te respondemos con un presupuesto y una tarjeta de muestra con tu diseño antes de producir nada.</p></details>
 <details class="faq"><summary>¿Quién se encarga de la carta?</summary><p>Tú. Tu carta es tuya y la cambias cuando quieras; nosotros programamos las tarjetas con su enlace. No hay cuotas mensuales.</p></details>
 <details class="faq"><summary>¿Cuánto tarda en estar listo?</summary><p>Entre 1 y 2 meses, porque las tarjetas llegan de fuera y pasan por aduanas.</p></details>
 </div></div></div></section>
@@ -643,16 +684,19 @@ var MAIL="tocacarta@gmail.com";
 
 /* ============================================================
    FUENTE ÚNICA DE PRECIOS Y CONDICIONES
-   Para cambiar un precio, edita solo este bloque: la web (packs,
-   TocaReseñas, resúmenes, calculadora y mensaje del pedido) se
-   genera a partir de él.
+   Para cambiar un precio, edita solo este bloque: la calculadora, las
+   tablas de referencia y los textos con precios se generan a partir de él.
    ============================================================ */
 var PRICING={
-  version:"12/12/2026",
-  destacado:50,                       /* pack que se destaca visualmente */
+  min:10,max:200,
+  /* Precio total en céntimos para cada cantidad entera de 10 a 200 (posición = cantidad − 10). */
   gamas:{
-    pvc:{nombre:"TocaCarta PVC",packs:{10:134.90,20:259.90,30:369.90,50:579.90,80:789.90,100:949.90,200:1659.90}},
-    metal:{nombre:"TocaCarta Metal",packs:{10:334.90,20:629.90,30:919.90,50:1449.90,80:2249.90,100:2769.90,200:5369.90}}
+    pvc:{nombre:"TocaCarta PVC"},
+    metal:{nombre:"TocaCarta Metal"}
+  },
+  tabla:{
+    pvc:[13230,14224,15197,16150,17086,18006,18912,19804,20683,21551,22408,23255,24092,24920,25739,26550,27354,28150,28939,29721,30497,31267,32031,32789,33542,34289,35031,35769,36501,37229,37952,38672,39387,40097,40804,41507,42207,42902,43595,44283,44969,45651,46330,47005,47678,48348,49015,49678,50340,50998,51654,52307,52958,53606,54251,54894,55535,56174,56810,57444,58076,58705,59333,59958,60582,61203,61822,62440,63055,63669,64281,64890,65499,66105,66710,67312,67914,68513,69111,69707,70302,70895,71486,72076,72664,73251,73837,74421,75003,75584,76164,76742,77319,77895,78469,79042,79614,80184,80753,81321,81887,82453,83017,83579,84141,84702,85261,85819,86376,86932,87487,88040,88593,89145,89695,90244,90793,91340,91886,92431,92975,93519,94061,94602,95142,95682,96220,96757,97294,97829,98364,98897,99430,99962,100493,101023,101552,102081,102608,103135,103660,104185,104709,105233,105755,106277,106798,107318,107837,108355,108873,109390,109906,110421,110936,111450,111963,112475,112987,113498,114008,114517,115026,115534,116041,116548,117054,117559,118064,118568,119071,119573,120075,120576,121077,121577,122076,122575,123073,123570,124067,124563,125058,125553,126047,126541,127034,127526,128018,128509,129000],
+    metal:[30106,32821,35516,38194,40856,43504,46139,48762,51373,53974,56565,59147,61720,64285,66843,69393,71936,74472,77002,79526,82045,84557,87065,89567,92064,94557,97045,99528,102007,104482,106953,109420,111884,114343,116799,119252,121701,124147,126590,129030,131663,134297,136799,139236,141671,144102,146531,148958,151382,153803,156222,158639,161054,163466,165876,168284,170689,173093,175494,177894,180291,182687,185080,187472,189862,192250,194637,197021,199404,201785,204165,206542,208919,211293,213666,216038,218408,220776,223143,225508,227872,230235,232596,234956,237315,239672,242027,244382,246735,249087,251603,254119,256635,259151,261667,264183,266699,269215,271731,274247,276763,279279,281795,284311,286827,289343,291860,294376,296892,299408,301924,304440,306956,309472,311988,314504,317020,319536,322052,324568,327084,329600,332010,334371,336731,339090,341448,343806,346162,348518,350873,353228,355581,357933,360285,362636,364986,367336,369684,372032,374379,376726,379071,381416,383760,386104,388446,390788,393129,395470,397810,400149,402487,404825,407162,409498,411834,414169,416503,418837,421170,423502,425834,428165,430496,432826,435155,437484,439812,442139,444466,446792,449118,451443,453767,456091,458414,460737,463059,465380,467701,470021,472341,474661,476979,479297,481615,483932,486249,488565,490880]
   },
   /* TocaReseñas: [desde, hasta (null = sin límite), precio por tarjeta] */
   resenas:{
@@ -665,7 +709,7 @@ var PRICING={
 function cents(n){return Math.round(n*100)}
 function fmtC(c){var e=Math.floor(c/100),d=c%100;return String(e).replace(/\B(?=(\d{3})+(?!\d))/g,".")+","+(d<10?"0":"")+d+" €"}
 function fmt(n){return fmtC(cents(n))}
-function sizes(g){return Object.keys(PRICING.gamas[g].packs).map(Number).sort(function(a,b){return a-b})}
+function tot(g,q){return PRICING.tabla[g][q-PRICING.min]}
 function tierOf(list,q){for(var i=0;i<list.length;i++){var t=list[i];if(q>=t[0]&&(t[1]===null||q<=t[1]))return t}return null}
 function tierLabel(t){return t[1]===null?t[0]+" o más":(t[0]===t[1]?String(t[0]):t[0]+"-"+t[1])}
 function intOf(el){var v=parseInt(el.value,10);return isNaN(v)?0:v}
@@ -679,30 +723,32 @@ bg.addEventListener("click",function(){setMenu(!nav.classList.contains("open"))}
 nav.addEventListener("click",function(e){if(e.target.tagName==="A")setMenu(false)});
 
 /* ---------- texts filled from PRICING ---------- */
-$$("[data-sizes]").forEach(function(el){var s=sizes("pvc");el.textContent=s[0]+" a "+s[s.length-1]+" mesas"});
-$$("[data-from]").forEach(function(el){var g=el.getAttribute("data-from");el.textContent=fmt(PRICING.gamas[g].packs[sizes(g)[0]])});
+$$("[data-sizes]").forEach(function(el){el.textContent=PRICING.min+" a "+PRICING.max+" tarjetas"});
+$$("[data-from]").forEach(function(el){var g=el.getAttribute("data-from");el.textContent=fmtC(tot(g,PRICING.min))});
 $$("[data-range]").forEach(function(el){
   var L=PRICING.resenas[el.getAttribute("data-range")==="con"?"conPack":"independiente"];
   var p=L.map(function(t){return t[2]});
   el.textContent=fmt(Math.min.apply(null,p))+" a "+fmt(Math.max.apply(null,p));
 });
 
-/* ---------- packs (PVC / Metal) ---------- */
-var gBtns=$$(".gbtn");
-function renderPacks(g){
-  var G=PRICING.gamas[g],h='<div class="prow phd" aria-hidden="true"><span>Pack</span><span>Cobertura</span><span>Precio del pack</span><span>Por tarjeta (aprox.)</span><span></span></div>';
-  sizes(g).forEach(function(s){
-    var c=cents(G.packs[s]),f=s===PRICING.destacado;
-    h+='<div class="prow'+(f?" feat":"")+'"><div class="pname"><b>Pack '+s+'</b><small>'+s+' tarjetas incluidas</small>'+(f?'<em class="flag">Recomendado</em>':"")+'</div>'
-      +'<div class="pcov">Cubre '+s+' mesas estándar</div>'
-      +'<div class="ptot">'+fmtC(c)+'</div>'
-      +'<div class="ppu">≈ '+fmtC(Math.round(c/s))+' por tarjeta</div>'
-      +'<div class="pbtn"><button type="button" class="btn btn-sm '+(f?"btn-main":"btn-line")+' js-pick" data-g="'+g+'" data-s="'+s+'">Consultar pack '+s+'</button></div></div>';
-  });
-  $("packs").innerHTML=h;
+/* ---------- calculadora PVC / Metal ---------- */
+var gBtns=$$(".gbtn"),kal=$("kal"),kq=$("k-qty"),kr=$("k-rng"),kout=$("k-out"),kgo=$("k-go"),KG="pvc",KQ=PRICING.min;
+function kcalc(){
+  var raw=kq.value.trim(),q=Number(raw);
+  if(raw===""||!isFinite(q)||Math.floor(q)!==q||q<PRICING.min||q>PRICING.max){
+    KQ=0;kgo.disabled=true;
+    kout.innerHTML='<div class="kmsg">Introduce una cantidad entera de '+PRICING.min+' a '+PRICING.max+' tarjetas. Para más cantidad o necesidades especiales, solicita un presupuesto personalizado.</div>';return}
+  KQ=q;kgo.disabled=false;kr.value=q;
+  var t=tot(KG,q);
+  kout.innerHTML='<div class="tot"><span class="k">Precio total</span><b>'+fmtC(t)+'</b><small>'+q+' tarjetas · '+PRICING.gamas[KG].nombre+'</small></div><div class="uni"><span class="k">Por tarjeta</span><b>'+fmtC(Math.round(t/q))+'</b><small>NFC + QR, personalizadas</small></div>';
 }
-function setGama(g){gBtns.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-g")===g?"true":"false")});renderPacks(g)}
+function setGama(g){KG=g;kal.setAttribute("data-g",g);gBtns.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-g")===g?"true":"false")});kcalc()}
 gBtns.forEach(function(b){b.addEventListener("click",function(){setGama(b.getAttribute("data-g"))})});
+kq.addEventListener("input",kcalc);
+kr.addEventListener("input",function(){kq.value=kr.value;kcalc()});
+(function(){var R=[10,20,30,50,80,100,150,200],h='<table><thead><tr><th>Tarjetas</th><th>PVC total</th><th>PVC por tarjeta</th><th>Metal total</th><th>Metal por tarjeta</th></tr></thead><tbody>';
+  R.forEach(function(q){var a=tot("pvc",q),b=tot("metal",q);h+='<tr><td>'+q+'</td><td>'+fmtC(a)+'</td><td>'+fmtC(Math.round(a/q))+'</td><td>'+fmtC(b)+'</td><td>'+fmtC(Math.round(b/q))+'</td></tr>'});
+  $("reft").innerHTML=h+'</tbody></table>'})();
 setGama("pvc");
 
 /* ---------- TocaReseñas: tables + calculator ---------- */
@@ -758,11 +804,8 @@ cl.addEventListener("click",function(){im.hidden=true;im.removeAttribute("src");
 /* ---------- contacto ---------- */
 var mailA=$("mail-btn"),mailT=$("mail"),ctx=$("mail-ctx");
 function setSubject(sub){var h="mailto:"+MAIL+(sub?"?subject="+encodeURIComponent(sub):"");mailA.href=h;mailT.href=h;if(sub)ctx.textContent="Asunto del correo: "+sub+". Si el botón no abre tu aplicación de correo, copia la dirección y escríbenos desde tu cuenta."}
-document.addEventListener("click",function(e){
-  var b=e.target.closest(".js-pick");
-  if(b){var g=b.getAttribute("data-g"),n=b.getAttribute("data-s");setSubject("Consulta "+PRICING.gamas[g].nombre+" · Pack "+n);goTo("contacto");return}
-});
-$("amp-btn").addEventListener("click",function(e){e.preventDefault();setSubject("Ampliación personalizada de mi pack");goTo("contacto")});
+$("k-go").addEventListener("click",function(){if(!KQ)return;setSubject("Consulta "+PRICING.gamas[KG].nombre+" · "+KQ+" tarjetas");goTo("contacto")});
+$("amp-btn").addEventListener("click",function(e){e.preventDefault();setSubject("Presupuesto personalizado");goTo("contacto")});
 $("r-go").addEventListener("click",function(){var q=parseInt(rq.value,10)||0;setSubject("Consulta TocaReseñas"+(q>0?" · "+q+" tarjetas":""));goTo("contacto")});
 $("copy").addEventListener("click",function(){
   var b=$("copy"),done=function(){b.textContent="Correo copiado";setTimeout(function(){b.textContent="Copiar correo"},2200)};
