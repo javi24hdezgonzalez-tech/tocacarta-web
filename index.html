@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TocaCarta · Tarjetas NFC y QR para restaurantes</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Tarjetas y adhesivos NFC y QR con el logo de tu restaurante. El cliente acerca el móvil y se abre tu carta al instante, sin aplicación. Desde Tenerife.">
+<meta property="og:title" content="TocaCarta · Tarjetas NFC y QR para restaurantes">
+<meta property="og:description" content="Tu carta, a un toque del móvil. Tarjetas con tu logo, pago único y sin cuotas mensuales.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F6F7FB">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&amp;family=Instrument+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"TocaCarta","email":"tocacarta@gmail.com","areaServed":"Tenerife","description":"Tarjetas y adhesivos NFC y QR personalizados para restaurantes, bares y cafeterías."}</script>
+<style>
+/* Layout: editorial light page on a cool neutral, brand blue as the only accent, hairline rules, dark ink bands for emphasis.
+   The physical product (card, phone, table scene, close-up) leads; every section has one commercial job. */
+:root{
+  --bg:#F6F7FB;--surface:#FFFFFF;--ink:#0B1020;--mut:#4C5670;--line:#E0E4EF;
+  --accent:#3D5BFF;--accent-strong:#2740D6;--accent-soft:#E9EDFF;--on-accent:#FFFFFF;
+  --amber:#E89A1C;--amber-ink:#8A5300;--amber-soft:#FFF1D8;
+  --card:#0E1530;--card2:#0A0F22;--on-card:#F4F6FF;
+  --band:#0B1020;--on-band:#F4F6FF;--band-mut:#A9B3D0;--band-line:rgba(255,255,255,.14);
+  --screen:#FFFFFF;--screen-ink:#0B1020;--screen-mut:#5B6580;--screen-line:#E6E9F2;--screen-chip:#EAEDF6;
+  --scene1:#E3E6EC;--scene2:#BFC5CF;--danger:#B42318;--danger-soft:#FDECEA;
+  --shadow:0 1px 2px rgba(11,16,32,.06),0 24px 48px -24px rgba(11,16,32,.30);
+  --f-head:'Bricolage Grotesque',system-ui,sans-serif;--f-body:'Instrument Sans',system-ui,sans-serif;--f-mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#080C18;--surface:#0F1527;--ink:#EEF1FB;--mut:#9AA5C2;--line:#1E2845;
+  --accent:#6C85FF;--accent-strong:#A3B4FF;--accent-soft:#16214A;--on-accent:#080C18;
+  --amber:#FFB454;--amber-ink:#FFC983;--amber-soft:#2C2112;
+  --card:#18224A;--card2:#101836;--danger:#FF9A8F;--danger-soft:#3A1714;--band:#0F1527;--band-line:rgba(255,255,255,.12);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 24px 48px -24px rgba(0,0,0,.8);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#080C18;--surface:#0F1527;--ink:#EEF1FB;--mut:#9AA5C2;--line:#1E2845;
+  --accent:#6C85FF;--accent-strong:#A3B4FF;--accent-soft:#16214A;--on-accent:#080C18;
+  --amber:#FFB454;--amber-ink:#FFC983;--amber-soft:#2C2112;
+  --card:#18224A;--card2:#101836;--danger:#FF9A8F;--danger-soft:#3A1714;--band:#0F1527;--band-line:rgba(255,255,255,.12);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 24px 48px -24px rgba(0,0,0,.8);color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p,ul{margin:0}
+h1,h2,h3{font-family:var(--f-head);text-wrap:balance}
+svg{display:block}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.sec{padding-block:104px}
+.surf{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.eyebrow{font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-strong);display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.h2{font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:700}
+.lead{font-size:19px;color:var(--mut);max-width:560px}
+.head{display:flex;flex-direction:column;gap:18px;max-width:720px;margin-bottom:52px}
+.ic{width:18px;height:18px;flex-shrink:0}
+.lg{--lg-body:var(--ink);--lg-screen:var(--bg);--lg-arc:var(--accent);--lg-base:var(--accent)}
+.lg-d{--lg-body:#F4F6FF;--lg-screen:#0A0F22;--lg-arc:#8EA2FF;--lg-base:#3D5BFF}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:12px;font-family:var(--f-head);font-weight:700;font-size:16px;letter-spacing:-.01em;border:1px solid transparent;cursor:pointer;transition:background .25s,border-color .25s,transform .25s}
+.btn-main{background:var(--accent);color:var(--on-accent);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 10px 24px -12px var(--accent)}
+.btn-main:hover{background:var(--accent-strong);color:#fff;transform:translateY(-1px)}
+.btn-line{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn-line:hover{border-color:var(--ink);transform:translateY(-1px)}
+.btn-sm{min-height:42px;padding:0 20px;font-size:15px;border-radius:10px}
+
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding-top:12px;padding-bottom:12px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-head);font-weight:800;font-size:22px;letter-spacing:-.03em}
+.nav{display:flex;align-items:center;gap:6px 26px;font-size:15px;font-weight:500;color:var(--mut);margin-left:auto}
+.nav a{transition:color .2s}.nav a:hover{color:var(--ink)}
+.bar-r{display:flex;align-items:center;gap:10px}
+.burger{display:none;align-items:center;gap:8px;min-height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 15px var(--f-head);cursor:pointer}
+.burger i{width:16px;height:10px;border-top:2px solid currentColor;border-bottom:2px solid currentColor;position:relative}
+.burger i::after{content:"";position:absolute;left:0;right:0;top:2px;border-top:2px solid currentColor}
+
+/* hero */
+.hero{padding-block:72px 96px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.hero-copy{display:flex;flex-direction:column;gap:28px;min-width:0}
+.hero h1{font-size:clamp(44px,6.6vw,84px);line-height:.98;letter-spacing:-.045em;font-weight:800}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.checks{display:flex;flex-wrap:wrap;gap:10px 26px;padding:0;margin:0;list-style:none;font-size:15px;color:var(--mut)}
+.checks li{display:flex;align-items:center;gap:8px}.checks .ic{color:var(--accent)}
+
+.stage-wrap{display:flex;justify-content:center;overflow:hidden;min-width:0}
+.stage{position:relative;flex:0 0 400px;width:400px;height:580px}
+.disc{position:absolute;left:50%;top:230px;width:380px;height:380px;transform:translateX(-50%);border-radius:50%;background:var(--accent-soft)}
+.pcard{position:absolute;border-radius:20px;width:316px;height:198px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.card-main{left:4px;top:360px;background:linear-gradient(145deg,var(--card),var(--card2));color:var(--on-card);border:1px solid rgba(255,255,255,.12);box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.12);transform:rotate(-5deg);z-index:2;animation:bob 5s ease-in-out infinite}
+.card-rev{left:74px;top:372px;background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:var(--shadow);transform:rotate(6deg);z-index:1}
+.pcard .r{display:flex;align-items:center;justify-content:space-between}
+.pcard b{font-family:var(--f-head);font-weight:800;font-size:18px;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.pcard p{font-family:var(--f-head);font-weight:700;font-size:21px;line-height:1.14;letter-spacing:-.02em}
+.qrt{width:30px;height:30px;border-radius:6px;background:#fff;padding:3px;flex-shrink:0}
+.qrt svg{width:100%;height:100%}
+.stars{display:flex;gap:3px;color:var(--amber)}
+.phone{position:absolute;left:105px;top:0;width:192px;height:288px;border-radius:30px;border:6px solid var(--ink);background:var(--screen);color:var(--screen-ink);padding:16px 13px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow);transform:rotate(6deg);animation:approach 6s ease-in-out infinite;z-index:3}
+.phone small{font-family:var(--f-mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--screen-mut)}
+.phone h4{margin:0;font-family:var(--f-head);font-weight:800;font-size:18px;letter-spacing:-.03em}
+.pills{display:flex;gap:5px;font-size:10px;font-weight:600}
+.pills span{padding:4px 9px;border-radius:999px;background:var(--screen-chip)}
+.pills span:first-child{background:var(--screen-ink);color:var(--screen)}
+.dishes{display:flex;flex-direction:column;gap:8px;font-size:11.5px}
+.dish{display:flex;justify-content:space-between;gap:6px;padding-bottom:8px;border-bottom:1px solid var(--screen-line)}
+.dish:last-child{border:0;padding:0}
+.dish span,.dish b{white-space:nowrap}.dish b{font-weight:600;font-variant-numeric:tabular-nums}
+.arcs{position:absolute;left:106px;top:316px;z-index:3}
+.arcs path{opacity:0;animation:arcs 6s ease-in-out infinite}
+.arcs path:nth-child(2){animation-delay:.12s}.arcs path:nth-child(3){animation-delay:.24s}
+.toast{position:absolute;right:0;top:200px;width:176px;padding:11px 13px;border-radius:14px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;z-index:4;animation:pop 6s ease-in-out infinite}
+.toast i{width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.toast span{display:flex;flex-direction:column;font-size:13px;font-weight:600;line-height:1.25}
+.toast small{font-size:11px;font-weight:400;color:var(--mut)}
+
+/* facts */
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--surface)}
+.fact{padding:28px;display:flex;flex-direction:column;gap:6px;border-right:1px solid var(--line);min-width:0}
+.fact:last-child{border-right:0}
+.fact .k,.k{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.fact b{font-family:var(--f-head);font-size:23px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.fact span:last-child{font-size:15px;color:var(--mut);line-height:1.45}
+
+/* benefits */
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.cell{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px;min-width:0;transition:border-color .3s,transform .3s}
+.cell:hover{border-color:var(--accent);transform:translateY(-3px)}
+.cell h3{font-size:21px;letter-spacing:-.02em;font-weight:700;line-height:1.2}
+.cell p{color:var(--mut);font-size:16px}
+.tile{width:46px;height:46px;border-radius:12px;background:var(--accent-soft);color:var(--accent-strong);display:flex;align-items:center;justify-content:center}
+
+/* product */
+.vis-row{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.scene{position:relative;height:480px;border-radius:24px;overflow:hidden;background:radial-gradient(120% 100% at 25% 10%,var(--scene1),var(--scene2));border:1px solid var(--line);min-width:0}
+.plate{position:absolute;left:9%;top:50%;width:250px;height:250px;margin-top:-125px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#E7EAEF);box-shadow:0 34px 40px -20px rgba(11,16,32,.38),0 0 0 1px rgba(11,16,32,.07)}
+.plate::before{content:"";position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle,#F8F9FB,#ECEFF3);box-shadow:inset 0 0 0 1px rgba(11,16,32,.07)}
+.cut{position:absolute;top:50%;width:11px;height:220px;margin-top:-110px;border-radius:6px;background:linear-gradient(90deg,#9AA3B2,#F4F6F9 45%,#8A93A3);box-shadow:0 14px 14px -10px rgba(11,16,32,.4)}
+.cut.a{left:calc(9% - 30px)}.cut.b{left:calc(9% + 270px)}
+.scard{left:auto;top:auto;right:6%;bottom:22px;animation:none;transform:rotate(-6deg)}
+.sphone{left:auto;right:12%;top:12px;height:236px;animation:approach2 6s ease-in-out infinite}
+.sphone .dishes{gap:7px}
+.tag{position:absolute;left:18px;bottom:16px;z-index:5;font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:rgba(255,255,255,.85);padding:6px 10px;border-radius:8px}
+.closeup{position:relative;height:480px;border-radius:24px;overflow:hidden;background:radial-gradient(90% 70% at 70% 20%,#1B2550,var(--card2));border:1px solid var(--line);min-width:0}
+.big{position:absolute;left:-70px;top:84px;width:520px;height:328px;border-radius:32px;padding:34px;display:flex;flex-direction:column;justify-content:space-between;color:#F4F6FF;background:linear-gradient(145deg,#141D42,#0A0F22);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 30px 60px -20px rgba(0,0,0,.7);transform:rotate(-8deg);overflow:hidden}
+.big::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.07) 50%,transparent 62%)}
+.big .r{display:flex;align-items:center;justify-content:space-between}
+.big b{font-family:var(--f-head);font-weight:800;font-size:30px;letter-spacing:-.03em;display:flex;align-items:center;gap:12px}
+.big .qrt{width:76px;height:76px;border-radius:10px;padding:6px}
+.big p{font-family:var(--f-head);font-weight:700;font-size:26px;line-height:1.12;letter-spacing:-.02em}
+.closeup .tag{background:rgba(255,255,255,.12);color:#F4F6FF}
+.note{margin-top:20px;padding:16px 18px;border-radius:12px;background:var(--amber-soft);color:var(--amber-ink);font-size:15px;line-height:1.5}
+.pl{padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:16px;margin-top:6px}
+.pl li{display:flex;gap:10px;align-items:flex-start}.pl .ic{color:var(--accent);margin-top:4px}
+.prods{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.prod{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.thumb{height:140px;border-radius:14px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.m-card{width:156px;height:98px;border-radius:12px;padding:12px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow)}
+.m-card.d{background:linear-gradient(145deg,var(--card),var(--card2));color:#F4F6FF}
+.m-card.m{background:linear-gradient(145deg,#7B8499,#2B303D);color:#F4F6FF}
+.m-card.w{background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.m-card .r{display:flex;align-items:center;justify-content:space-between;font-family:var(--f-head);font-weight:800;font-size:12px;letter-spacing:-.02em}
+.m-card .stars svg{width:13px;height:13px}
+.sticker{width:104px;height:104px;border-radius:50%;background:linear-gradient(145deg,var(--card),var(--card2));color:#F4F6FF;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.14)}
+.prod h3{font-size:22px;letter-spacing:-.02em;font-weight:700;line-height:1.2}
+.prod p{color:var(--mut);font-size:16px}
+.prod ul{padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px;color:var(--ink)}
+.prod li{display:flex;gap:9px;align-items:flex-start}.prod li .ic{color:var(--accent);margin-top:4px;width:16px;height:16px}
+.prod .k{color:var(--accent-strong)}
+
+/* steps (dark) */
+.dark{background:var(--band);color:var(--on-band)}
+.dark .h2{color:var(--on-band)}.dark .eyebrow{color:var(--band-mut)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));border-top:1px solid var(--band-line)}
+.step{padding:36px 32px 8px 0;display:flex;flex-direction:column;gap:14px;min-width:0}
+.step+.step{padding-left:32px;border-left:1px solid var(--band-line)}
+.step .n{font-family:var(--f-mono);font-size:13px;letter-spacing:.12em;color:var(--amber)}
+.step h3{font-size:26px;letter-spacing:-.025em;font-weight:700;line-height:1.15;color:var(--on-band)}
+.step p{color:var(--band-mut)}
+
+/* customizer */
+.cust{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+.ctl{display:flex;flex-direction:column;gap:22px;margin-top:8px}
+.ctl label,.lbl{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:8px}
+.in{width:100%;min-height:50px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 17px var(--f-body)}
+.in:focus-visible{outline-offset:1px}
+input[type=file].in{padding:8px;min-height:50px}
+input[type=file]::file-selector-button{margin-right:12px;min-height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px var(--f-head);cursor:pointer}
+.sw{display:flex;flex-wrap:wrap;gap:10px}
+.sw button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw button[aria-pressed="true"]{outline:3px solid var(--accent);outline-offset:2px}
+.link{background:none;border:0;padding:0;color:var(--accent-strong);font:600 14px var(--f-body);text-decoration:underline;cursor:pointer;margin-top:8px}
+.small{font-size:14px;color:var(--mut)}
+.pv{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:48px 28px;display:flex;flex-direction:column;align-items:center;gap:20px;min-width:0}
+.cc{width:100%;max-width:360px;aspect-ratio:1.586;border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;background:var(--c-bg,#0E1530);color:var(--c-fg,#F4F6FF);box-shadow:var(--shadow);border:1px solid rgba(11,16,32,.12);transition:background .3s,color .3s}
+.cc .r{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.cc .nm{font-family:var(--f-head);font-weight:800;font-size:22px;letter-spacing:-.03em;line-height:1.1;overflow-wrap:anywhere}
+.cc img{max-height:38px;max-width:150px;object-fit:contain}
+.cc p{font-family:var(--f-head);font-weight:700;font-size:19px;line-height:1.14;letter-spacing:-.02em}
+.cc .nf{width:26px;height:26px;opacity:.85;flex-shrink:0}
+
+/* technology */
+.tech{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(0,1fr) 56px minmax(0,1fr);align-items:stretch;gap:0;margin-bottom:40px}
+.node{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.node.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.node.on p,.node.on h3{color:var(--on-accent)}
+.node h3{font-size:22px;letter-spacing:-.02em;font-weight:700}
+.node p{color:var(--mut);font-size:16px}
+.node .tile{width:52px;height:52px}
+.node.on .tile{background:rgba(255,255,255,.18);color:#fff}
+.join{display:flex;align-items:center;justify-content:center;color:var(--mut)}
+.join svg{width:28px;height:28px}
+.tnotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0;border-top:1px solid var(--line)}
+.tnote{padding:26px 28px 6px 0}.tnote+.tnote{padding-left:28px;border-left:1px solid var(--line)}
+.tnote b{font-family:var(--f-head);font-size:18px;display:block;margin-bottom:6px;letter-spacing:-.01em}
+.tnote p{color:var(--mut);font-size:16px}
+
+/* pricing */
+.gama{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.gbtn{text-align:left;display:flex;gap:16px;align-items:center;padding:20px 22px;border-radius:18px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;cursor:pointer;transition:border-color .25s,box-shadow .25s}
+.gbtn:hover{border-color:var(--ink)}
+.gbtn[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.gbtn b{display:block;font-family:var(--f-head);font-size:21px;letter-spacing:-.02em;line-height:1.25}
+.gbtn .t{display:block;font-size:15px;color:var(--mut);line-height:1.4}
+.gico{width:46px;height:30px;border-radius:7px;flex-shrink:0;box-shadow:var(--shadow)}
+.gico.pvc{background:linear-gradient(145deg,var(--card),var(--card2))}
+.gico.metal{background:linear-gradient(145deg,#8A93A6,#2E3441)}
+.packs{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.prow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr) 150px;gap:20px;align-items:center;padding:22px 28px;border-top:1px solid var(--line)}
+.prow.phd{border-top:0;padding-block:14px;background:var(--bg);font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.prow.feat{background:var(--accent-soft)}
+.pname b{display:block;font-family:var(--f-head);font-size:23px;letter-spacing:-.025em;line-height:1.15}
+.pname small{display:block;font-size:14px;color:var(--mut)}
+.flag{display:inline-block;margin-top:6px;font-style:normal;font-family:var(--f-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:var(--amber);color:#2A1A00}
+.pcov{font-size:16px;color:var(--ink)}
+.ptot{font-family:var(--f-head);font-size:28px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ppu{font-size:15px;color:var(--mut);font-variant-numeric:tabular-nums}
+.amp{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:36px 40px;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:40px;align-items:center}
+.amp h3{font-size:26px;letter-spacing:-.025em;font-weight:700;line-height:1.15;margin:12px 0 12px}
+.amp p{color:var(--mut);font-size:16px}
+.amp-cta{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.small{font-size:14px;color:var(--mut)}
+
+/* reviews */
+.res2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.res-card{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:32px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.res-card h3{font-size:24px;letter-spacing:-.02em;font-weight:700;line-height:1.2}
+.res-card>p{color:var(--mut);font-size:16px}
+.res-card .k{color:var(--accent-strong)}
+.tiers{display:flex;flex-direction:column;border-top:1px solid var(--line);margin-top:8px}
+.tr{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px}
+.tr b{font-family:var(--f-head);font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.why{margin-top:22px;max-width:760px;color:var(--mut);font-size:16px}
+.rcalc{margin-top:20px;background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:32px 36px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:36px;align-items:center}
+.rcalc h3{font-size:24px;letter-spacing:-.02em;font-weight:700;line-height:1.15;margin-bottom:8px}
+.rcalc p{color:var(--mut);font-size:16px}
+.rc-in{display:flex;flex-direction:column;gap:16px;min-width:0;align-items:flex-start}
+.rc-in .out{width:100%}
+.rad2{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}
+.rad2 label{display:block;margin:0;position:relative}
+.rad2 input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.rad2 span{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--surface);font-weight:600;font-size:15px;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.rad2 input:checked+span{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);color:var(--accent-strong)}
+.rad2 input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.field{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.field label{font-weight:600}
+.field input{width:112px;min-height:48px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 20px var(--f-head);font-variant-numeric:tabular-nums}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.out>div{padding:16px 18px;border-radius:14px;background:var(--surface);border:1px solid var(--line);display:flex;flex-direction:column;gap:4px;min-width:0}
+.out b{font-family:var(--f-head);font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.2}
+.out small{font-size:13px;color:var(--mut)}
+.pbtn .btn{width:100%}
+
+/* customizer v2 */
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 15px var(--f-head);cursor:pointer}
+.seg button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-strong)}
+.cpick{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px}
+.cpick label{display:flex;align-items:center;gap:10px;margin:0;font-size:13px}
+.cpick input[type=color]{width:52px;height:44px;padding:2px;border-radius:10px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+.cc{--c-bg:#0E1530;--c-fg:#F4F6FF}
+.cc.l-m{align-items:stretch;text-align:center}
+.cc.l-m .t1{flex-direction:column;justify-content:center;flex:1;gap:8px}.cc.l-m .t1 .nf{display:none}
+.cc.l-m .t2{justify-content:center;flex-direction:column-reverse;align-items:center!important;gap:8px}
+.cc.l-m .t2 p{font-size:15px}
+.cc.l-b .nm{font-size:34px;line-height:1}.cc.l-b .t1{align-items:flex-start}
+.cc.l-b .t2 p{font-size:14px;max-width:62%}
+.cc.l-b img{max-height:54px}
+/* reseñas designer */
+.rdes{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:36px}
+.rd-ctl{display:flex;flex-direction:column;gap:22px;min-width:0}
+.rd-ctl h3{font-size:26px;letter-spacing:-.02em;font-weight:700;line-height:1.15;margin-bottom:8px}
+.rd-ctl p{color:var(--mut);font-size:16px}
+.rd-ctl label,.rd-ctl .lbl{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:8px}
+.rd-pv{position:sticky;top:calc(96px + env(safe-area-inset-top,0px));display:flex;flex-direction:column;align-items:center;gap:16px;min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:40px 24px}
+.rc{--r-bg:#FFFFFF;--r-fg:#0B1020;--r-st:#E89A1C;width:100%;max-width:360px;aspect-ratio:1.586;border-radius:20px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;background:var(--r-bg);color:var(--r-fg);border:1px solid rgba(11,16,32,.14);box-shadow:var(--shadow);transition:background .3s,color .3s}
+.rc .r{display:flex;align-items:center;justify-content:space-between;gap:12px;min-width:0}
+.rc .nm{font-family:var(--f-head);font-weight:800;font-size:20px;letter-spacing:-.03em;line-height:1.1;overflow-wrap:anywhere}
+.rc img{max-height:36px;max-width:140px;object-fit:contain}
+.rc .nf{width:24px;height:24px;opacity:.8;flex-shrink:0}
+.rc p{font-family:var(--f-head);font-weight:700;font-size:17px;line-height:1.15;letter-spacing:-.02em;min-width:0}
+.rc .stars5{display:flex;gap:4px;color:var(--r-st)}.rc .stars5 .st{width:28px;height:28px;fill:currentColor}
+.rc .t2{align-items:flex-end}
+.rc.l-m .stars5{display:none}.rc.l-m .t2 p{font-size:25px;line-height:1.08}.rc.l-m .t1{opacity:.8}
+.rc.l-n .stars5{display:none}.rc.l-n .t2 p{font-size:13px;font-weight:500;opacity:.8}.rc.l-n .nm{font-size:26px}
+.rc.l-n{justify-content:space-between}
+@media (max-width:900px){.rdes{grid-template-columns:minmax(0,1fr);padding:24px;gap:28px}.rd-pv{position:static;order:-1}}
+/* contact */
+.ctc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.ctc-copy{display:flex;flex-direction:column;gap:18px;min-width:0}
+.ctc-box{background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:36px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.ctc-box .k{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.ctc-mail{font-family:var(--f-head);font-weight:800;font-size:clamp(22px,3.2vw,32px);letter-spacing:-.03em;overflow-wrap:anywhere;color:var(--ink)}
+.ctc-z{font-family:var(--f-head);font-size:22px;letter-spacing:-.02em}
+.ctc .acts{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:900px){.ctc{grid-template-columns:minmax(0,1fr);gap:32px}.ctc-box{padding:26px}.ctc .acts .btn{width:100%}}
+/* faq */
+.faq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:64px}
+.faq-list{border-top:1px solid var(--line);min-width:0}
+.faq{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 0;font-family:var(--f-head);font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.3}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:12px;height:12px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg) translate(-3px,-3px);transition:transform .3s;flex-shrink:0}
+.faq[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.faq p{padding:0 0 24px;color:var(--mut);max-width:620px}
+
+/* order */
+.order{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.order-intro{display:flex;flex-direction:column;gap:18px;position:sticky;top:calc(100px + env(safe-area-inset-top,0px))}
+.steps5{margin:6px 0 4px;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.steps5 li{counter-increment:s;display:flex;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.steps5 li::before{content:counter(s);width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent-strong);display:flex;align-items:center;justify-content:center;font-family:var(--f-head);font-weight:800;font-size:14px;flex-shrink:0}
+.ct{display:flex;flex-direction:column;gap:6px}
+.ct b{font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.ct span{font-family:var(--f-head);font-size:22px;font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
+.ct a{border-bottom:1px solid var(--line)}.ct a:hover{border-color:var(--ink)}
+.oform{background:var(--bg);border:1px solid var(--line);border-radius:28px;padding:36px;display:flex;flex-direction:column;gap:30px;min-width:0}
+.oform fieldset{border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:16px;min-width:0}
+.oform legend{padding:0;margin-bottom:16px;display:flex;align-items:center;gap:12px;font-family:var(--f-head);font-size:21px;font-weight:700;letter-spacing:-.02em}
+.n{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;flex-shrink:0}
+.oform label,.lbl{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);display:block;margin-bottom:8px}
+.oform .rad2 label,.oform .accept{font-family:var(--f-body);letter-spacing:0;text-transform:none}
+.js-new,.js-ext{display:flex;flex-direction:column;gap:16px;min-width:0}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row2>div{min-width:0}
+.in{width:100%;min-height:50px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:500 17px var(--f-body)}
+textarea.in{padding:12px 16px;line-height:1.5;resize:vertical}
+select.in{appearance:auto}
+.in:focus-visible{outline-offset:1px}
+.in[aria-invalid="true"]{border-color:var(--danger);box-shadow:0 0 0 1px var(--danger)}
+input[type=file].in{padding:8px}
+input[type=file]::file-selector-button{margin-right:12px;min-height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px var(--f-head);cursor:pointer}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:5px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+.mode button{min-height:46px;border-radius:10px;border:0;background:transparent;color:var(--mut);font:700 15px var(--f-head);cursor:pointer;transition:background .2s,color .2s}
+.mode button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.link{background:none;border:0;padding:0;color:var(--accent-strong);font:600 14px var(--f-body);text-decoration:underline;cursor:pointer}
+.sum{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:6px 22px}
+.sl{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
+.sl>div{min-width:0}.sl b{display:block;font-family:var(--f-head);font-size:17px;letter-spacing:-.01em;line-height:1.3}
+.sl span{display:block;font-size:14px;color:var(--mut)}
+.sl strong{font-family:var(--f-head);font-size:19px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sl.tot{border-bottom:0}.sl.tot strong{font-size:26px;letter-spacing:-.02em}
+.sum .empty{padding:18px 0;color:var(--mut);font-size:15px}
+.sum .sn{padding:0 0 16px;font-size:13px;color:var(--mut)}
+.terms{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;font-size:15px;line-height:1.55;color:var(--mut)}
+.terms .tv{font-family:var(--f-mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
+.terms ol{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:12px}
+.terms b{color:var(--ink)}
+.accept{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:14px;border:1px solid var(--line);background:var(--surface);cursor:pointer;font-size:16px;font-weight:600;line-height:1.4;margin:0}
+.accept input{width:24px;height:24px;flex-shrink:0;margin:0;accent-color:var(--accent);cursor:pointer}
+.accept:has(input[aria-invalid="true"]){border-color:var(--danger)}
+.errs{padding:16px 18px;border-radius:14px;background:var(--danger-soft);color:var(--danger);font-size:15px;line-height:1.5}
+.errs ul{margin:6px 0 0;padding-left:18px}
+.oform .last .btn{align-self:flex-start}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+.done{border-top:1px solid var(--line);padding-top:26px;display:flex;flex-direction:column;gap:14px}
+.done h3{font-size:24px;letter-spacing:-.02em;font-weight:700}
+.done textarea{font-size:14px;line-height:1.55}
+.done .acts{display:flex;flex-wrap:wrap;gap:10px}
+.status{min-height:20px;font-size:14px;color:var(--accent-strong)}
+.oform .rad2 label{margin:0;font-size:inherit;color:inherit}
+.oform .accept{font-size:16px;color:var(--ink);margin:0}
+.nav .nav-cta{display:none}
+
+footer{border-top:1px solid var(--line);padding-block:32px;font-size:15px;color:var(--mut)}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+
+.rise{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}.d1{animation-delay:.08s}.d2{animation-delay:.16s}.d3{animation-delay:.24s}.d4{animation-delay:.32s}
+@supports (animation-timeline:view()){.rv{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 40%}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes lift{from{transform:translateY(18px)}to{transform:none}}
+@keyframes approach{0%,8%{transform:translate(0,0) rotate(6deg)}38%,70%{transform:translate(-4px,58px) rotate(1deg)}92%,100%{transform:translate(0,0) rotate(6deg)}}
+@keyframes approach2{0%,8%{transform:translate(0,0) rotate(6deg)}38%,70%{transform:translate(-4px,34px) rotate(2deg)}92%,100%{transform:translate(0,0) rotate(6deg)}}
+@keyframes arcs{0%,34%{opacity:0}44%,68%{opacity:1}80%,100%{opacity:0}}
+@keyframes pop{0%,42%{opacity:0;transform:translateY(12px)}52%,72%{opacity:1;transform:none}84%,100%{opacity:0;transform:translateY(-8px)}}
+@keyframes bob{0%,100%{transform:rotate(-5deg) translateY(0)}50%{transform:rotate(-5deg) translateY(-5px)}}
+
+@media (max-width:980px){
+  .nav{display:none;order:3;flex-basis:100%;flex-direction:column;align-items:stretch;gap:0;margin:4px 0 0;border-top:1px solid var(--line)}
+  .nav.open{display:flex}
+  .nav a{padding:15px 2px;border-bottom:1px solid var(--line);font-size:17px;color:var(--ink)}
+  .bar-r{margin-left:auto}.burger{display:inline-flex}
+}
+@media (max-width:900px){
+  .hero-grid,.cust,.faq-grid,.vis-row,.order,.amp,.res2{grid-template-columns:minmax(0,1fr)}
+  .sec{padding-block:68px}.hero{padding-block:40px 60px}
+  .cust,.faq-grid{gap:36px}
+  .order{gap:32px}.oform{padding:26px 18px;border-radius:22px}.amp{padding:28px 22px}.res-card{padding:26px 20px}
+  .gama{grid-template-columns:minmax(0,1fr)}
+  .amp-cta,.amp-cta .btn{width:100%}
+  .phd{display:none}
+  .prow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name tot" "cov ppu" "btn btn";gap:8px 16px;padding:20px 18px}
+  .prow .pname{grid-area:name}.prow .pcov{grid-area:cov}.prow .ptot{grid-area:tot;text-align:right}.prow .ppu{grid-area:ppu;text-align:right}.prow .pbtn{grid-area:btn;margin-top:6px}.prow .pbtn .btn{width:100%}
+  .step,.step+.step{padding:28px 0 8px;border-left:0}.step+.step{border-top:1px solid var(--band-line)}
+  .fact{border-right:0;border-bottom:1px solid var(--line)}.fact:last-child{border-bottom:0}
+  .tech{grid-template-columns:minmax(0,1fr)}
+  .join{height:44px}.join svg{transform:rotate(90deg)}
+  .tnote,.tnote+.tnote{padding:22px 0 4px;border-left:0}.tnote+.tnote{border-top:1px solid var(--line)}
+  .scene{height:440px}.closeup{height:380px}
+  .plate,.cut{display:none}
+  .scard{right:50%;margin-right:-158px}.sphone{right:50%;margin-right:-96px}
+  .pv{padding:36px 18px}
+}
+@media (max-width:480px){.stage{zoom:.86}.big{left:-130px}.row2,.out{grid-template-columns:minmax(0,1fr)}.bar-r>.btn{display:none}.nav .nav-cta{display:block;color:var(--accent-strong);font-weight:700}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.phone{transform:translateY(44px) rotate(3deg)}.sphone{transform:translateY(24px) rotate(3deg)}.arcs path,.toast{opacity:1}.card-main{transform:rotate(-5deg)}.scard{transform:rotate(-6deg)}}
+</style>
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="logo" viewBox="0 0 160 204"><g transform="rotate(10 80 60)"><rect x="48" y="8" width="64" height="104" rx="14" fill="var(--lg-body)"/><rect x="54" y="20" width="52" height="80" rx="8" fill="var(--lg-screen)"/></g><g fill="none" stroke="var(--lg-arc)" stroke-width="9" stroke-linecap="round"><path d="M64 125Q80 115 96 125"/><path d="M53 137Q80 123 107 137"/><path d="M42 149Q80 131 118 149"/></g><rect x="22" y="160" width="116" height="38" rx="9" fill="var(--lg-base)"/></symbol>
+<symbol id="ck" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></symbol>
+<symbol id="nfc" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M8 8.5a5 5 0 0 1 0 7M11.5 6a8.5 8.5 0 0 1 0 12M15 3.5a12 12 0 0 1 0 17"/></symbol>
+<symbol id="qr" viewBox="0 0 9 9"><g fill="#0B1020"><rect width="3" height="3"/><rect x="6" width="3" height="3"/><rect y="6" width="3" height="3"/></g><g fill="#fff"><rect x=".5" y=".5" width="2" height="2"/><rect x="6.5" y=".5" width="2" height="2"/><rect x=".5" y="6.5" width="2" height="2"/></g><g fill="#0B1020"><rect x="1" y="1" width="1" height="1"/><rect x="7" y="1" width="1" height="1"/><rect x="1" y="7" width="1" height="1"/><rect x="4" width="1" height="1"/><rect x="4" y="2" width="1" height="2"/><rect x="3" y="4" width="1" height="1"/><rect x="5" y="4" width="2" height="1"/><rect x="8" y="4" width="1" height="2"/><rect x="4" y="6" width="2" height="1"/><rect x="6" y="7" width="1" height="2"/><rect x="8" y="7" width="1" height="1"/><rect x="4" y="8" width="1" height="1"/></g></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="top"><div class="wrap">
+<a class="brand" href="#inicio" aria-label="TocaCarta, inicio"><svg class="lg" width="26" height="33" viewBox="0 0 160 204" role="img" aria-label="Logo TocaCarta"><use href="#logo"/></svg>TocaCarta</a>
+<nav class="nav" id="nav" aria-label="Principal"><a href="#producto">Producto</a><a href="#como-funciona">Cómo funciona</a><a href="#personaliza">Personalización</a><a href="#tecnologia">Tecnología</a><a href="#precios">Precios</a><a href="#preguntas">Preguntas</a><a href="#contacto" class="nav-cta">Contactar</a></nav>
+<div class="bar-r"><a href="#contacto" class="btn btn-main btn-sm">Contactar</a><button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav"><i aria-hidden="true"></i>Menú</button></div>
+</div></header>
+
+<main id="inicio">
+<section class="hero"><div class="wrap"><div class="hero-grid">
+<div class="hero-copy">
+<div class="eyebrow rise">NFC y QR para hostelería · Tenerife</div>
+<h1 class="rise d1">Tu carta, a un <em>toque del móvil.</em></h1>
+<p class="lead rise d2">Tarjetas con el logo de tu restaurante. El cliente acerca el teléfono a la mesa y la carta se abre al instante, sin descargar nada y sin menú de papel.</p>
+<div class="cta rise d3"><a href="#precios" class="btn btn-main">Ver packs y precios</a><a href="#como-funciona" class="btn btn-line">Ver cómo funciona</a></div>
+<ul class="checks rise d4"><li><svg class="ic"><use href="#ck"/></svg>Sin aplicación</li><li><svg class="ic"><use href="#ck"/></svg>iPhone y Android</li><li><svg class="ic"><use href="#ck"/></svg>QR de respaldo</li></ul>
+</div>
+
+<div class="stage-wrap rise d2"><div class="stage" aria-hidden="true">
+<div class="disc"></div>
+<div class="pcard card-rev"><div class="r"><b><svg class="lg" width="20" height="26" viewBox="0 0 160 204"><use href="#logo"/></svg>TocaCarta</b></div><div class="stars"><svg width="18" height="18"><use href="#star"/></svg><svg width="18" height="18"><use href="#star"/></svg><svg width="18" height="18"><use href="#star"/></svg><svg width="18" height="18"><use href="#star"/></svg><svg width="18" height="18"><use href="#star"/></svg></div></div>
+<div class="pcard card-main"><div class="r"><b><svg class="lg lg-d" width="20" height="26" viewBox="0 0 160 204"><use href="#logo"/></svg>TocaCarta</b><svg width="26" height="26" style="color:#8EA2FF"><use href="#nfc"/></svg></div><div class="r" style="align-items:flex-end"><p>Acerca tu móvil<br>y mira la carta</p><div class="qrt"><svg viewBox="0 0 9 9"><use href="#qr"/></svg></div></div></div>
+<svg class="arcs" width="190" height="46" viewBox="0 0 190 46" fill="none" stroke-linecap="round"><path d="M72 40 Q95 30 118 40" stroke="var(--accent)" stroke-width="4"/><path d="M56 32 Q95 16 134 32" stroke="var(--accent)" stroke-width="4"/><path d="M40 24 Q95 4 150 24" stroke="var(--accent)" stroke-width="4"/></svg>
+<div class="phone"><small>Carta de ejemplo</small><h4>Tu restaurante</h4><div class="pills"><span>Para picar</span><span>Carnes</span></div><div class="dishes"><div class="dish"><span>Croquetas</span><b>9,50 €</b></div><div class="dish"><span>Ensaladilla</span><b>8,00 €</b></div><div class="dish"><span>Pulpo a la brasa</span><b>17,50 €</b></div><div class="dish"><span>Tarta de queso</span><b>6,00 €</b></div></div></div>
+<div class="toast"><i><svg width="14" height="14" style="color:inherit"><use href="#ck"/></svg></i><span>Carta abierta<small>Sin app, al instante</small></span></div>
+</div></div>
+</div></div></section>
+
+<section class="facts" aria-label="Datos clave">
+<div class="fact"><span class="k">Packs por mesas</span><b data-sizes>10 a 200 mesas</b><span>TocaCarta PVC y TocaCarta Metal.</span></div>
+<div class="fact"><span class="k">Antes de pedir</span><b>Tarjeta de muestra</b><span>Con tu logo y un presupuesto a medida.</span></div>
+<div class="fact"><span class="k">Plazo</span><b>1 a 2 meses</b><span>Las tarjetas llegan de fuera y pasan por aduanas.</span></div>
+<div class="fact"><span class="k">Trato</span><b>Directo</b><span>Desde Tenerife, por correo.</span></div>
+</section>
+
+<section id="beneficios" class="sec"><div class="wrap">
+<div class="head"><div class="eyebrow">Beneficios</div><h2 class="h2">Por qué poner NFC y QR en tu restaurante</h2><p class="lead">Menos papel, menos reimpresiones y más mesas atendidas.</p></div>
+<div class="grid4">
+<div class="cell rv"><div class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div><h3>Sin aplicación</h3><p>La carta se abre en el navegador del móvil. Tus clientes no descargan ni se registran en nada.</p></div>
+<div class="cell rv"><div class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.6M4 5v3.5h3.5"/><path d="M4 13a8 8 0 0 0 14.5 4.6M20 19v-3.5h-3.5"/></svg></div><h3>Carta siempre al día</h3><p>Si se acaba un plato o sube un precio, lo cambias una vez y todas las tarjetas muestran la versión nueva.</p></div>
+<div class="cell rv"><div class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M14 14h2.5v2.5M20.5 14v.01M14 20.5h.01M17 20.5h3.5V18"/></svg></div><h3>iPhone, Android y QR</h3><p>Los móviles actuales leen NFC sin configurar nada. Para el resto, cada tarjeta incluye un código QR.</p></div>
+<div class="cell rv"><div class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7.5 3v5.5c0 4.5-3.2 8-7.5 9.5-4.3-1.5-7.5-5-7.5-9.5V6L12 3z"/><path d="M9 12l2.2 2.2L15.5 10"/></svg></div><h3>Resistentes y fáciles de limpiar</h3><p>Tarjetas de PVC que se limpian con un paño y aguantan el uso diario en mesa.</p></div>
+</div></div></section>
+
+<section id="producto" class="sec surf"><div class="wrap">
+<div class="head"><div class="eyebrow">Producto</div><h2 class="h2">Tarjetas y adhesivos NFC y QR, con tu marca</h2><p class="lead">Una solución completa para tu local: la tarjeta, la carta que abre y el servicio que lo deja todo funcionando.</p></div>
+
+<div class="vis-row">
+<div class="scene rv" role="img" aria-label="Maqueta de una mesa con un plato, una tarjeta TocaCarta y un móvil que muestra la carta">
+<div class="cut a"></div><div class="plate"></div><div class="cut b"></div>
+<div class="pcard card-main scard"><div class="r"><b><svg class="lg lg-d" width="20" height="26" viewBox="0 0 160 204"><use href="#logo"/></svg>TocaCarta</b><svg width="26" height="26" style="color:#8EA2FF"><use href="#nfc"/></svg></div><div class="r" style="align-items:flex-end"><p>Acerca tu móvil<br>y mira la carta</p><div class="qrt"><svg viewBox="0 0 9 9"><use href="#qr"/></svg></div></div></div>
+<div class="phone sphone"><small>Carta de ejemplo</small><h4>Tu restaurante</h4><div class="pills"><span>Para picar</span><span>Carnes</span></div><div class="dishes"><div class="dish"><span>Croquetas</span><b>9,50 €</b></div><div class="dish"><span>Ensaladilla</span><b>8,00 €</b></div><div class="dish"><span>Pulpo a la brasa</span><b>17,50 €</b></div></div></div>
+<span class="tag">En la mesa · maqueta</span>
+</div>
+<div class="closeup rv" role="img" aria-label="Primer plano de una tarjeta con logo, chip NFC y código QR">
+<div class="big"><div class="r"><b><svg class="lg lg-d" width="34" height="43" viewBox="0 0 160 204"><use href="#logo"/></svg>TocaCarta</b><svg width="44" height="44" style="color:#8EA2FF"><use href="#nfc"/></svg></div><div class="r" style="align-items:flex-end"><p>Acerca tu móvil<br>y mira la carta</p><div class="qrt"><svg viewBox="0 0 9 9"><use href="#qr"/></svg></div></div></div>
+<span class="tag">Primer plano · maqueta</span>
+</div>
+</div>
+
+<div class="prods">
+<div class="prod rv"><div class="thumb"><div class="m-card d"><div class="r"><span style="display:flex;align-items:center;gap:6px"><svg class="lg lg-d" width="11" height="14" viewBox="0 0 160 204"><use href="#logo"/></svg>TocaCarta</span><svg width="14" height="14" style="color:#8EA2FF"><use href="#nfc"/></svg></div><div class="r" style="align-items:flex-end"><span style="font-size:11px;line-height:1.1">Mira la carta</span><div class="qrt" style="width:20px;height:20px;padding:2px;border-radius:4px"><svg viewBox="0 0 9 9"><use href="#qr"/></svg></div></div></div></div>
+<span class="k">TocaCarta PVC</span><h3>Tarjetas NFC de plástico, con tu marca</h3><p>Tarjetas de PVC con chip NFC y QR de respaldo, personalizadas para tu restaurante.</p>
+<ul><li><svg class="ic"><use href="#ck"/></svg>Packs de 10 a 200 mesas</li><li><svg class="ic"><use href="#ck"/></svg>Desde <b data-from="pvc"></b> el pack de 10</li></ul></div>
+<div class="prod rv"><div class="thumb"><div class="m-card m"><div class="r"><span style="display:flex;align-items:center;gap:6px"><svg class="lg lg-d" width="11" height="14" viewBox="0 0 160 204"><use href="#logo"/></svg>TocaCarta</span><svg width="14" height="14" style="color:#E4E8F2"><use href="#nfc"/></svg></div><div class="r" style="align-items:flex-end"><span style="font-size:11px;line-height:1.1">Mira la carta</span><div class="qrt" style="width:20px;height:20px;padding:2px;border-radius:4px"><svg viewBox="0 0 9 9"><use href="#qr"/></svg></div></div></div></div>
+<span class="k">TocaCarta Metal</span><h3>La versión premium, en metal</h3><p>Tarjetas metálicas personalizadas, con NFC y QR de respaldo, para los locales que quieren dar un paso más.</p>
+<ul><li><svg class="ic"><use href="#ck"/></svg>Packs de 10 a 200 mesas</li><li><svg class="ic"><use href="#ck"/></svg>Desde <b data-from="metal"></b> el pack de 10</li></ul></div>
+<div class="prod rv"><div class="thumb"><div class="m-card w"><div class="r"><span style="display:flex;align-items:center;gap:6px"><svg class="lg" width="11" height="14" viewBox="0 0 160 204"><use href="#logo"/></svg>TocaReseñas</span></div><div class="stars"><svg width="13" height="13"><use href="#star"/></svg><svg width="13" height="13"><use href="#star"/></svg><svg width="13" height="13"><use href="#star"/></svg><svg width="13" height="13"><use href="#star"/></svg><svg width="13" height="13"><use href="#star"/></svg></div></div></div>
+<span class="k">TocaReseñas</span><h3>Tarjetas para tus reseñas en Google</h3><p>Producto independiente de los packs de mesas. Se vende por separado, con o sin pack TocaCarta.</p>
+<ul><li><svg class="ic"><use href="#ck"/></svg>Con pack: <b data-range="con"></b> por tarjeta</li><li><svg class="ic"><use href="#ck"/></svg>Sin pack: <b data-range="ind"></b> por tarjeta</li></ul></div>
+</div>
+<p class="note rv">También preparamos adhesivos NFC y QR personalizados. Los precios de esta página son de tarjetas: pide los adhesivos por correo y te preparo un presupuesto.</p>
+</div></section>
+
+<section id="como-funciona" class="sec dark"><div class="wrap">
+<div class="head"><div class="eyebrow">Cómo funciona</div><h2 class="h2">Tres pasos y la carta ya está en la mesa</h2></div>
+<div class="steps">
+<div class="step rv"><span class="n">PASO 1</span><h3>El cliente acerca el móvil</h3><p>Basta con tocar la tarjeta con la parte trasera del teléfono. Si su móvil no lee NFC, escanea el código QR impreso.</p></div>
+<div class="step rv"><span class="n">PASO 2</span><h3>Se abre tu carta</h3><p>Una página web con los platos, precios y fotos de tu restaurante. No hay que instalar ninguna aplicación.</p></div>
+<div class="step rv"><span class="n">PASO 3</span><h3>Tú cambias la carta cuando quieras</h3><p>Subes un plato nuevo o cambias un precio y se actualiza en todas las mesas. La tarjeta no se reprograma ni se reimprime.</p></div>
+</div></div></section>
+
+<section id="personaliza" class="sec"><div class="wrap"><div class="cust">
+<div>
+<div class="head" style="margin-bottom:8px"><div class="eyebrow">Personalización</div><h2 class="h2">Diseña tu tarjeta completa, o te la diseñamos gratis</h2><p class="lead">Cada tarjeta se personaliza para tu restaurante, y no solo con el logo: puedes cambiar el nombre, la frase, los colores y la composición. Pruébalo aquí. Si prefieres no complicarte, la diseñamos nosotros sin coste.</p><ul class="pl"><li><svg class="ic"><use href="#ck"/></svg>Crea tu propio diseño aquí, o envíanos el tuyo ya hecho.</li><li><svg class="ic"><use href="#ck"/></svg>Si lo prefieres, nosotros diseñamos tu tarjeta gratis con la identidad de tu local.</li><li><svg class="ic"><use href="#ck"/></svg>Incluyen NFC y código QR; el QR sirve como alternativa en los dispositivos que no leen NFC.</li><li><svg class="ic"><use href="#ck"/></svg>Se preparan para el establecimiento que realiza el pedido.</li></ul></div>
+<div class="ctl">
+<div><label for="c-name">Nombre de tu local</label><input class="in" id="c-name" type="text" value="Tu restaurante" maxlength="28" autocomplete="off"></div>
+<div><label for="c-slogan">Frase de la tarjeta</label><input class="in" id="c-slogan" type="text" value="Acerca tu móvil y mira la carta" maxlength="44" autocomplete="off"></div>
+<div><label for="c-logo">Tu logo (opcional)</label><input class="in" id="c-logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><button class="link" id="c-clear" type="button" hidden>Quitar logo</button><p class="small" style="margin-top:8px">El logo se ve solo en tu navegador: no se envía ni se guarda. Al hacer el pedido, envíalo por correo.</p></div>
+<div><span class="lbl">Composición</span><div class="seg" id="c-lay" role="group" aria-label="Composición de la tarjeta"><button type="button" data-l="c" aria-pressed="true">Clásica</button><button type="button" data-l="m" aria-pressed="false">Centrada</button><button type="button" data-l="b" aria-pressed="false">Nombre grande</button></div></div>
+<div><span class="lbl">Colores</span><div class="sw" id="c-sw" role="group" aria-label="Combinaciones de color"></div>
+<div class="cpick"><label for="c-bg">Fondo<input type="color" id="c-bg" value="#0E1530"></label><label for="c-fg">Texto<input type="color" id="c-fg" value="#F4F6FF"></label></div>
+<p class="small" id="c-warn" hidden>Poco contraste entre fondo y texto: se leerá peor impreso.</p></div>
+</div></div>
+<div class="pv rv"><div class="cc l-c" id="cc"><div class="r t1"><span class="nm" id="cc-nm">Tu restaurante</span><img id="cc-img" alt="Logo subido" hidden><svg class="nf"><use href="#nfc"/></svg></div><div class="r t2" style="align-items:flex-end"><p id="cc-sl">Acerca tu móvil y mira la carta</p><div class="qrt"><svg viewBox="0 0 9 9"><use href="#qr"/></svg></div></div></div>
+<p class="small" style="text-align:center;max-width:340px">Vista previa orientativa. Cuéntanos por correo si usamos este diseño, si prefieres que lo diseñemos nosotros gratis o si nos envías el tuyo.</p></div>
+</div></div></section>
+
+<section id="tecnologia" class="sec surf"><div class="wrap">
+<div class="head"><div class="eyebrow">Tecnología</div><h2 class="h2">NFC y QR trabajan juntos, para que nadie se quede sin carta</h2></div>
+<div class="tech">
+<div class="node rv"><div class="tile"><svg width="28" height="28"><use href="#nfc"/></svg></div><span class="k">Opción rápida</span><h3>NFC</h3><p>El chip de la tarjeta guarda el enlace de tu carta. El cliente acerca el móvil y se abre en el navegador.</p></div>
+<div class="join" aria-hidden="true"><svg><use href="#arrow"/></svg></div>
+<div class="node rv"><div class="tile"><svg width="28" height="28" viewBox="0 0 9 9" style="color:inherit"><use href="#qr"/></svg></div><span class="k">Respaldo</span><h3>Código QR</h3><p>Impreso en la misma tarjeta. Abre la misma carta para los móviles que no leen NFC.</p></div>
+<div class="join" aria-hidden="true"><svg><use href="#arrow"/></svg></div>
+<div class="node on rv"><div class="tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10 8h4M10 12h4M10 16h2"/></svg></div><span class="k" style="color:inherit;opacity:.8">Resultado</span><h3>Tu carta online</h3><p>La misma página, con tus platos, precios y fotos, siempre actualizada.</p></div>
+</div>
+<div class="tnotes">
+<div class="tnote rv"><b>Sin batería ni aplicación</b><p>El chip no necesita pilas: lo activa el móvil al acercarse. El cliente solo usa el navegador.</p></div>
+<div class="tnote rv"><b>Un solo enlace</b><p>NFC y QR llevan a la misma dirección. La tarjeta no cambia cuando actualizas la carta.</p></div>
+<div class="tnote rv"><b>Para cualquier móvil</b><p>Los móviles actuales leen NFC sin configurar nada. Para el resto, el QR.</p></div>
+</div>
+</div></section>
+
+<section id="precios" class="sec"><div class="wrap">
+<div class="head"><div class="eyebrow">Precios</div><h2 class="h2">Elige el pack que cubre las mesas de tu local</h2><p class="lead">Cada pack cubre el número de mesas estándar indicado, con una tarjeta por mesa. Todas las tarjetas se personalizan para tu restaurante e incluyen NFC y código QR.</p></div>
+<div class="gama" role="group" aria-label="Gama de tarjetas">
+<button class="gbtn" type="button" data-g="pvc" aria-pressed="true"><span class="gico pvc" aria-hidden="true"></span><span><b>TocaCarta PVC</b><span class="t">Tarjetas NFC de plástico personalizadas.</span></span></button>
+<button class="gbtn" type="button" data-g="metal" aria-pressed="false"><span class="gico metal" aria-hidden="true"></span><span><b>TocaCarta Metal</b><span class="t">Versión premium, con tarjetas metálicas personalizadas.</span></span></button>
+</div>
+<div class="packs" id="packs" aria-live="polite"></div>
+<p class="small" style="margin-top:16px;max-width:760px">Los packs están calculados para mesas estándar. Las mesas grandes, las configuraciones especiales o las necesidades distintas se valoran individualmente. Pago único, sin cuotas mensuales. Impuestos y envío se concretan en el presupuesto.</p>
+
+<div class="amp rv" id="ampliaciones">
+<div><div class="eyebrow">Ampliaciones personalizadas</div><h3>¿Necesitas más tarjetas después de tu pedido?</h3><p>Este servicio está disponible exclusivamente para clientes que ya han contratado un pack. Cada ampliación se estudia individualmente y su precio depende del pack inicial, de la cantidad solicitada y de las necesidades del restaurante.</p><p style="margin-top:10px">Las ampliaciones sirven para completar un pedido ya contratado. Si tu local necesita cubrir muchas más mesas, lo que corresponde es el pack superior.</p></div>
+<div class="amp-cta"><a href="#contacto" class="btn btn-line" id="amp-btn">Solicitar ampliación personalizada</a><span class="small">Sin tarifa pública: te preparamos un presupuesto a medida.</span></div>
+</div>
+</div></section>
+
+<section id="resenas" class="sec surf"><div class="wrap">
+<div class="head"><div class="eyebrow">TocaReseñas</div><h2 class="h2">Tarjetas para que tus clientes te dejen su reseña en Google</h2><p class="lead">TocaReseñas es un producto independiente de los packs de mesas. Se vende por separado, no cuenta como tarjetas para cubrir mesas y no sirve para ampliar un pack. Te ayudamos por correo a encontrar y probar el enlace de tus reseñas.</p></div>
+<div class="res2">
+<div class="res-card"><span class="k">Tarifa A</span><h3>Junto a un pack TocaCarta</h3><p>Se aplica cuando contratas un pack TocaCarta PVC o Metal en el mismo pedido.</p><div class="tiers" id="tt-con"></div><p class="small">Precio por tarjeta según la cantidad.</p></div>
+<div class="res-card"><span class="k">Tarifa B</span><h3>Compra independiente</h3><p>Se aplica cuando compras solo tarjetas TocaReseñas, sin contratar ningún pack.</p><div class="tiers" id="tt-ind"></div><p class="small">Precio por tarjeta según la cantidad.</p></div>
+</div>
+<p class="why">¿Por qué hay dos tarifas? La tarifa reducida es una ventaja para quien contrata un pack TocaCarta, porque las tarjetas de reseñas se preparan en el mismo pedido. Si compras solo TocaReseñas, se aplica la tarifa independiente.</p>
+<div class="rcalc rv">
+<div><h3>Calcula tu TocaReseñas</h3><p>Elige la modalidad y la cantidad. El total es la cantidad por el precio de su tramo.</p></div>
+<div class="rc-in">
+<div class="rad2" role="radiogroup" aria-label="Modalidad de compra"><label><input type="radio" name="rmod" value="con" checked><span>Con un pack TocaCarta</span></label><label><input type="radio" name="rmod" value="ind"><span>Solo TocaReseñas</span></label></div>
+<div class="field"><label for="r-qty">Tarjetas</label><input id="r-qty" type="number" inputmode="numeric" min="1" max="1000" value="5"></div>
+<div class="out" id="r-out" aria-live="polite"></div>
+<button class="btn btn-main" type="button" id="r-go">Consultar por correo</button>
+</div></div>
+<div class="rdes rv" id="rdes">
+<div class="rd-ctl">
+<div><span class="eyebrow" style="margin-bottom:14px">Personalización de TocaReseñas</span><h3>Diseña tu tarjeta de reseñas</h3><p>Es independiente del diseño de tus tarjetas de carta. Aquí solo defines la imagen de tu restaurante en la tarjeta de reseñas. El enlace de reseñas lo concretamos contigo por correo. Si lo prefieres, la diseñamos nosotros sin coste.</p></div>
+<div><label for="r-name">Nombre de tu local</label><input class="in" id="r-name" type="text" value="Tu restaurante" maxlength="28" autocomplete="off"></div>
+<div><label for="r-text">Mensaje a tus clientes</label><input class="in" id="r-text" type="text" value="¿Te ha gustado? Déjanos tu reseña" maxlength="46" autocomplete="off"></div>
+
+<div><label for="r-logo">Tu logo (opcional)</label><input class="in" id="r-logo" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml"><button class="link" id="r-clear" type="button" hidden>Quitar logo</button><p class="small" style="margin-top:8px">El logo se ve solo en tu navegador: no se envía ni se guarda. Al hacer el pedido, envíalo por correo.</p></div>
+<div><span class="lbl">Estilo</span><div class="seg" id="r-lay" role="group" aria-label="Estilo de la tarjeta de reseñas"><button type="button" data-l="s" aria-pressed="true">Estrellas</button><button type="button" data-l="m" aria-pressed="false">Mensaje grande</button><button type="button" data-l="n" aria-pressed="false">Minimalista</button></div></div>
+<div><span class="lbl">Colores</span><div class="sw" id="r-sw" role="group" aria-label="Combinaciones de color de reseñas"></div>
+<div class="cpick"><label for="r-bg">Fondo<input type="color" id="r-bg" value="#FFFFFF"></label><label for="r-fg">Texto<input type="color" id="r-fg" value="#0B1020"></label><label for="r-st">Estrellas<input type="color" id="r-st" value="#E89A1C"></label></div>
+<p class="small" id="r-warn" hidden>Poco contraste entre fondo y texto: se leerá peor impreso.</p></div>
+</div>
+<div class="rd-pv"><div class="rc l-s" id="rc"><div class="r t1"><span class="nm" id="rc-nm">Tu restaurante</span><img id="rc-img" alt="Logo subido" hidden><svg class="nf"><use href="#nfc"/></svg></div>
+<div class="stars5" aria-hidden="true"><svg class="st"><use href="#star"/></svg><svg class="st"><use href="#star"/></svg><svg class="st"><use href="#star"/></svg><svg class="st"><use href="#star"/></svg><svg class="st"><use href="#star"/></svg></div>
+<div class="r t2"><p id="rc-tx">¿Te ha gustado? Déjanos tu reseña</p><div class="qrt"><svg viewBox="0 0 9 9"><use href="#qr"/></svg></div></div></div>
+<p class="small" style="text-align:center;max-width:340px" id="rc-note">Vista previa orientativa de tu tarjeta TocaReseñas.</p></div>
+</div>
+</div></section>
+
+<section id="preguntas" class="sec"><div class="wrap"><div class="faq-grid">
+<div class="head" style="margin:0;align-self:start"><div class="eyebrow">Preguntas</div><h2 class="h2">Lo que suelen preguntarnos</h2><p class="lead">Si tu duda no está aquí, escríbeme y te respondo por correo.</p></div>
+<div class="faq-list">
+<details class="faq" open><summary>¿Cómo funciona la tecnología NFC?</summary><p>Cada tarjeta lleva un chip NFC que guarda el enlace de tu carta. No necesita batería ni aplicación: al acercar el móvil a la tarjeta, el teléfono lee el enlace y abre la carta en el navegador.</p></details>
+<details class="faq"><summary>¿Y si el móvil de un cliente no tiene NFC?</summary><p>Cada tarjeta lleva un código QR impreso que abre la misma carta. Con cualquiera de los dos métodos el cliente llega al mismo sitio.</p></details>
+<details class="faq"><summary>¿Para qué sirve el código QR?</summary><p>Es el respaldo del NFC. Abre exactamente la misma carta y sirve para los móviles que no leen NFC.</p></details>
+<details class="faq"><summary>¿Qué pasa con las tarjetas cuando cambio la carta?</summary><p>Nada: no hay que tocarlas ni reprogramarlas. Cuando actualizas la carta, todas las tarjetas muestran la versión nueva al momento, con los platos, los precios y las fotos al día.</p></details>
+<details class="faq"><summary>¿Cómo se personaliza el diseño?</summary><p>Como tú prefieras. Puedes crear tu propio diseño en la web (nombre, frase, colores, composición y logo), enviarnos uno que ya tengas, o dejar que lo diseñemos nosotros sin coste con la identidad de tu local. En todos los casos te enseñamos una tarjeta de muestra antes de producirla.</p></details>
+<details class="faq"><summary>¿Cuántas tarjetas necesito?</summary><p>Cada pack cubre el número de mesas estándar indicado, a razón de una tarjeta por mesa. Elige el pack que cubra las mesas de tu local. Si tienes mesas grandes o necesidades especiales, escríbeme y lo valoramos.</p></details>
+<details class="faq"><summary>¿Qué diferencia hay entre TocaCarta PVC y Metal?</summary><p>Las dos gamas incluyen NFC, código QR y personalización. TocaCarta PVC usa tarjetas de plástico y TocaCarta Metal es la versión premium, con tarjetas metálicas.</p></details>
+<details class="faq"><summary>¿Puedo pedir más tarjetas después?</summary><p>Sí, si ya has contratado un pack. Las ampliaciones se estudian de forma individual y se preparan con un presupuesto personalizado, según tu pack inicial, la cantidad y las necesidades de tu restaurante.</p></details>
+<details class="faq"><summary>¿Se puede comprar solo TocaReseñas?</summary><p>Sí. TocaReseñas es un producto independiente. Si lo compras sin ningún pack TocaCarta, se aplica la tarifa independiente.</p></details>
+<details class="faq"><summary>¿Cómo hago el pedido?</summary><p>Escríbenos a tocacarta@gmail.com con el nombre de tu restaurante, tu localidad, cuántas mesas tienes y el pack que te interesa. Te respondemos con un presupuesto y una tarjeta de muestra con tu diseño antes de producir nada.</p></details>
+<details class="faq"><summary>¿Quién se encarga de la carta?</summary><p>Tú. Tu carta es tuya y la cambias cuando quieras; nosotros programamos las tarjetas con su enlace. No hay cuotas mensuales.</p></details>
+<details class="faq"><summary>¿Cuánto tarda en estar listo?</summary><p>Entre 1 y 2 meses, porque las tarjetas llegan de fuera y pasan por aduanas.</p></details>
+</div></div></div></section>
+
+<section id="contacto" class="sec surf"><div class="wrap"><div class="ctc">
+<div class="ctc-copy"><div class="eyebrow">Contacto</div><h2 class="h2">¿Te interesa? Escríbenos</h2>
+<p class="lead">Cuéntanos cómo es tu restaurante y te respondemos con un presupuesto y una tarjeta de muestra con tu diseño. Los precios de esta página son de referencia; los impuestos y el envío se concretan en el presupuesto.</p>
+<ul class="pl"><li><svg class="ic"><use href="#ck"/></svg>Nombre y localidad de tu restaurante.</li><li><svg class="ic"><use href="#ck"/></svg>Cuántas mesas estándar tienes y si te interesa PVC, Metal o TocaReseñas.</li><li><svg class="ic"><use href="#ck"/></svg>Tu logo y, si lo tienes, tu propio diseño. Si prefieres, lo diseñamos nosotros gratis.</li><li><svg class="ic"><use href="#ck"/></svg>Para TocaReseñas, el enlace de reseñas de tu establecimiento. Si no lo tienes, te ayudamos a encontrarlo.</li></ul></div>
+<div class="ctc-box"><span class="k">Correo</span><a class="ctc-mail" id="mail" href="mailto:tocacarta@gmail.com">tocacarta@gmail.com</a>
+<div class="acts"><a class="btn btn-main" id="mail-btn" href="mailto:tocacarta@gmail.com">Escribir un correo</a><button class="btn btn-line" id="copy" type="button">Copiar correo</button></div>
+<p class="small" id="mail-ctx">Si el botón no abre tu aplicación de correo, copia la dirección y escríbenos desde tu cuenta.</p>
+<span class="k" style="margin-top:6px">Zona</span><b class="ctc-z">Tenerife</b></div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+<div class="brand" style="font-size:18px"><svg class="lg" width="22" height="28" viewBox="0 0 160 204" role="img" aria-label="Logo TocaCarta"><use href="#logo"/></svg>TocaCarta</div>
+<div>Tarjetas y adhesivos NFC y QR para restaurantes · Tenerife · <a href="mailto:tocacarta@gmail.com" style="text-decoration:underline">tocacarta@gmail.com</a></div>
+</div></footer>
+
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var MAIL="tocacarta@gmail.com";
+
+/* ============================================================
+   FUENTE ÚNICA DE PRECIOS Y CONDICIONES
+   Para cambiar un precio, edita solo este bloque: la web (packs,
+   TocaReseñas, resúmenes, calculadora y mensaje del pedido) se
+   genera a partir de él.
+   ============================================================ */
+var PRICING={
+  version:"12/12/2026",
+  destacado:50,                       /* pack que se destaca visualmente */
+  gamas:{
+    pvc:{nombre:"TocaCarta PVC",packs:{10:134.90,20:259.90,30:369.90,50:579.90,80:789.90,100:949.90,200:1659.90}},
+    metal:{nombre:"TocaCarta Metal",packs:{10:334.90,20:629.90,30:919.90,50:1449.90,80:2249.90,100:2769.90,200:5369.90}}
+  },
+  /* TocaReseñas: [desde, hasta (null = sin límite), precio por tarjeta] */
+  resenas:{
+    conPack:[[1,2,11.90],[3,5,10.90],[6,10,9.90],[11,20,9.50],[21,null,8.90]],
+    independiente:[[1,2,19.90],[3,5,17.90],[6,10,15.90],[11,20,14.90],[21,null,12.90]]
+  }
+};
+
+/* ---------- helpers ---------- */
+function cents(n){return Math.round(n*100)}
+function fmtC(c){var e=Math.floor(c/100),d=c%100;return String(e).replace(/\B(?=(\d{3})+(?!\d))/g,".")+","+(d<10?"0":"")+d+" €"}
+function fmt(n){return fmtC(cents(n))}
+function sizes(g){return Object.keys(PRICING.gamas[g].packs).map(Number).sort(function(a,b){return a-b})}
+function tierOf(list,q){for(var i=0;i<list.length;i++){var t=list[i];if(q>=t[0]&&(t[1]===null||q<=t[1]))return t}return null}
+function tierLabel(t){return t[1]===null?t[0]+" o más":(t[0]===t[1]?String(t[0]):t[0]+"-"+t[1])}
+function intOf(el){var v=parseInt(el.value,10);return isNaN(v)?0:v}
+var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+function goTo(id){var el=$(id);if(el)el.scrollIntoView({behavior:reduce?"auto":"smooth",block:"start"})}
+
+/* ---------- mobile menu ---------- */
+var nav=$("nav"),bg=$("burger");
+function setMenu(o){nav.classList.toggle("open",o);bg.setAttribute("aria-expanded",o?"true":"false")}
+bg.addEventListener("click",function(){setMenu(!nav.classList.contains("open"))});
+nav.addEventListener("click",function(e){if(e.target.tagName==="A")setMenu(false)});
+
+/* ---------- texts filled from PRICING ---------- */
+$$("[data-sizes]").forEach(function(el){var s=sizes("pvc");el.textContent=s[0]+" a "+s[s.length-1]+" mesas"});
+$$("[data-from]").forEach(function(el){var g=el.getAttribute("data-from");el.textContent=fmt(PRICING.gamas[g].packs[sizes(g)[0]])});
+$$("[data-range]").forEach(function(el){
+  var L=PRICING.resenas[el.getAttribute("data-range")==="con"?"conPack":"independiente"];
+  var p=L.map(function(t){return t[2]});
+  el.textContent=fmt(Math.min.apply(null,p))+" a "+fmt(Math.max.apply(null,p));
+});
+
+/* ---------- packs (PVC / Metal) ---------- */
+var gBtns=$$(".gbtn");
+function renderPacks(g){
+  var G=PRICING.gamas[g],h='<div class="prow phd" aria-hidden="true"><span>Pack</span><span>Cobertura</span><span>Precio del pack</span><span>Por tarjeta (aprox.)</span><span></span></div>';
+  sizes(g).forEach(function(s){
+    var c=cents(G.packs[s]),f=s===PRICING.destacado;
+    h+='<div class="prow'+(f?" feat":"")+'"><div class="pname"><b>Pack '+s+'</b><small>'+s+' tarjetas incluidas</small>'+(f?'<em class="flag">Recomendado</em>':"")+'</div>'
+      +'<div class="pcov">Cubre '+s+' mesas estándar</div>'
+      +'<div class="ptot">'+fmtC(c)+'</div>'
+      +'<div class="ppu">≈ '+fmtC(Math.round(c/s))+' por tarjeta</div>'
+      +'<div class="pbtn"><button type="button" class="btn btn-sm '+(f?"btn-main":"btn-line")+' js-pick" data-g="'+g+'" data-s="'+s+'">Consultar pack '+s+'</button></div></div>';
+  });
+  $("packs").innerHTML=h;
+}
+function setGama(g){gBtns.forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-g")===g?"true":"false")});renderPacks(g)}
+gBtns.forEach(function(b){b.addEventListener("click",function(){setGama(b.getAttribute("data-g"))})});
+setGama("pvc");
+
+/* ---------- TocaReseñas: tables + calculator ---------- */
+function tierTable(el,list){el.innerHTML=list.map(function(t){return '<div class="tr"><span>'+tierLabel(t)+' tarjetas</span><b>'+fmt(t[2])+'</b></div>'}).join("")}
+tierTable($("tt-con"),PRICING.resenas.conPack);
+tierTable($("tt-ind"),PRICING.resenas.independiente);
+var rq=$("r-qty"),rOut=$("r-out");
+function rMod(){return document.querySelector("input[name=rmod]:checked").value}
+function rcalc(){
+  var q=intOf(rq);
+  if(q<1){rOut.innerHTML='<div style="grid-column:1/-1"><span class="small">Indica cuántas tarjetas quieres.</span></div>';return}
+  var t=tierOf(rMod()==="con"?PRICING.resenas.conPack:PRICING.resenas.independiente,q);
+  rOut.innerHTML='<div><span class="k">Tarifa aplicada</span><b>'+fmt(t[2])+'</b><small>por tarjeta · tramo '+tierLabel(t)+'</small></div><div><span class="k">Total</span><b>'+fmtC(cents(t[2])*q)+'</b><small>'+q+' × '+fmt(t[2])+'</small></div>';
+}
+rq.addEventListener("input",rcalc);$$("input[name=rmod]").forEach(function(r){r.addEventListener("change",rcalc)});rcalc();
+
+/* ---------- card designer (personalization) ---------- */
+var cc=$("cc"),nm=$("cc-nm"),sl=$("cc-sl"),img=$("cc-img"),name=$("c-name"),slg=$("c-slogan"),file=$("c-logo"),clr=$("c-clear"),sw=$("c-sw"),bgI=$("c-bg"),fgI=$("c-fg"),warn=$("c-warn"),lay=$("c-lay");
+var C=[["Noche","#0E1530","#F4F6FF"],["Azul","#3D5BFF","#FFFFFF"],["Blanco","#FFFFFF","#0B1020"],["Bosque","#123D31","#F1F7F4"],["Burdeos","#5A1426","#FBEFF2"]];
+var LAYN={c:"Clásica",m:"Centrada",b:"Nombre grande"};
+var DES={l:"c",hasLogo:false,touched:false};
+function lum(h){var n=parseInt(h.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function colors(){cc.style.setProperty("--c-bg",bgI.value);cc.style.setProperty("--c-fg",fgI.value);var a=lum(bgI.value),b=lum(fgI.value),r=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);warn.hidden=r>=4.5;var k=sw.children;for(var i=0;i<k.length;i++)k[i].setAttribute("aria-pressed",(C[i][1].toLowerCase()===bgI.value.toLowerCase()&&C[i][2].toLowerCase()===fgI.value.toLowerCase())?"true":"false")}
+C.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.title=c[0];b.setAttribute("aria-label",c[0]);b.style.background=c[1];b.addEventListener("click",function(){bgI.value=c[1];fgI.value=c[2];DES.touched=true;colors()});sw.appendChild(b)});
+bgI.addEventListener("input",function(){DES.touched=true;colors()});fgI.addEventListener("input",function(){DES.touched=true;colors()});
+colors();
+name.addEventListener("input",function(){DES.touched=true;nm.textContent=name.value.trim()||"Tu restaurante"});
+slg.addEventListener("input",function(){DES.touched=true;sl.textContent=slg.value.trim()||"Acerca tu móvil y mira la carta"});
+lay.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;DES.l=b.getAttribute("data-l");DES.touched=true;cc.className="cc l-"+DES.l;var k=lay.children;for(var i=0;i<k.length;i++)k[i].setAttribute("aria-pressed",k[i]===b?"true":"false")});
+file.addEventListener("change",function(){
+  var f=file.files&&file.files[0];if(!f)return;
+  if(f.size>4*1024*1024){file.value="";return}
+  var r=new FileReader();r.onload=function(){img.src=r.result;img.hidden=false;nm.hidden=true;clr.hidden=false;DES.hasLogo=true;DES.touched=true};r.readAsDataURL(f);
+});
+clr.addEventListener("click",function(){img.hidden=true;img.removeAttribute("src");nm.hidden=false;clr.hidden=true;file.value="";DES.hasLogo=false});
+
+/* ---------- TocaReseñas designer (independent from the menu-card designer) ---------- */
+(function(){
+var rc=$("rc"),nm=$("rc-nm"),tx=$("rc-tx"),im=$("rc-img"),nI=$("r-name"),tI=$("r-text"),fI=$("r-logo"),cl=$("r-clear"),sw=$("r-sw"),bg=$("r-bg"),fg=$("r-fg"),st=$("r-st"),wr=$("r-warn"),ly=$("r-lay");
+var K=[["Claro","#FFFFFF","#0B1020","#E89A1C"],["Noche","#0E1530","#F4F6FF","#FFB454"],["Azul","#3D5BFF","#FFFFFF","#FFD36B"],["Bosque","#123D31","#F1F7F4","#FFC857"],["Burdeos","#5A1426","#FBEFF2","#FFC857"]];
+var N={s:"Estrellas",m:"Mensaje grande",n:"Minimalista"};
+var R={l:"s",logo:false};window.RDES=R;
+function lum(h){var n=parseInt(h.slice(1),16),c=[n>>16&255,n>>8&255,n&255].map(function(v){v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+function col(){rc.style.setProperty("--r-bg",bg.value);rc.style.setProperty("--r-fg",fg.value);rc.style.setProperty("--r-st",st.value);var a=lum(bg.value),b=lum(fg.value),r=(Math.max(a,b)+.05)/(Math.min(a,b)+.05);wr.hidden=r>=4.5;var k=sw.children;for(var i=0;i<k.length;i++)k[i].setAttribute("aria-pressed",(K[i][1].toLowerCase()===bg.value.toLowerCase()&&K[i][2].toLowerCase()===fg.value.toLowerCase()&&K[i][3].toLowerCase()===st.value.toLowerCase())?"true":"false")}
+K.forEach(function(c,i){var b=document.createElement("button");b.type="button";b.title=c[0];b.setAttribute("aria-label",c[0]);b.style.background=c[1];b.addEventListener("click",function(){bg.value=c[1];fg.value=c[2];st.value=c[3];col()});sw.appendChild(b)});
+[bg,fg,st].forEach(function(e){e.addEventListener("input",col)});col();
+nI.addEventListener("input",function(){nm.textContent=nI.value.trim()||"Tu restaurante"});
+tI.addEventListener("input",function(){tx.textContent=tI.value.trim()||"¿Te ha gustado? Déjanos tu reseña"});
+ly.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;R.l=b.getAttribute("data-l");rc.className="rc l-"+R.l;var k=ly.children;for(var i=0;i<k.length;i++)k[i].setAttribute("aria-pressed",k[i]===b?"true":"false")});
+fI.addEventListener("change",function(){var f=fI.files&&fI.files[0];if(!f)return;if(f.size>4*1024*1024){fI.value="";return}var r=new FileReader();r.onload=function(){im.src=r.result;im.hidden=false;nm.hidden=true;cl.hidden=false;R.logo=true};r.readAsDataURL(f)});
+cl.addEventListener("click",function(){im.hidden=true;im.removeAttribute("src");nm.hidden=false;cl.hidden=true;fI.value="";R.logo=false});
+})();
+/* ---------- contacto ---------- */
+var mailA=$("mail-btn"),mailT=$("mail"),ctx=$("mail-ctx");
+function setSubject(sub){var h="mailto:"+MAIL+(sub?"?subject="+encodeURIComponent(sub):"");mailA.href=h;mailT.href=h;if(sub)ctx.textContent="Asunto del correo: "+sub+". Si el botón no abre tu aplicación de correo, copia la dirección y escríbenos desde tu cuenta."}
+document.addEventListener("click",function(e){
+  var b=e.target.closest(".js-pick");
+  if(b){var g=b.getAttribute("data-g"),n=b.getAttribute("data-s");setSubject("Consulta "+PRICING.gamas[g].nombre+" · Pack "+n);goTo("contacto");return}
+});
+$("amp-btn").addEventListener("click",function(e){e.preventDefault();setSubject("Ampliación personalizada de mi pack");goTo("contacto")});
+$("r-go").addEventListener("click",function(){var q=parseInt(rq.value,10)||0;setSubject("Consulta TocaReseñas"+(q>0?" · "+q+" tarjetas":""));goTo("contacto")});
+$("copy").addEventListener("click",function(){
+  var b=$("copy"),done=function(){b.textContent="Correo copiado";setTimeout(function(){b.textContent="Copiar correo"},2200)};
+  var fb=function(){try{var r=document.createRange();r.selectNodeContents(mailT);var x=getSelection();x.removeAllRanges();x.addRange(r)}catch(e){}b.textContent="Selecciona y copia";setTimeout(function(){b.textContent="Copiar correo"},2600)};
+  try{navigator.clipboard.writeText(MAIL).then(done,fb)}catch(e){fb()}
+});
+})();
+
+</script>
+</body>
+</html>
